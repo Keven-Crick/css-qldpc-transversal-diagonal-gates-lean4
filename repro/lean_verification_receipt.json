@@ -1,0 +1,710 @@
+{
+ "disposition": "VERIFIED",
+ "verdict": "PASS",
+ "exit_code": 0,
+ "complete": true,
+ "status": "complete",
+ "missing": [],
+ "about": "Complete Lean 4.37.0 verification receipt for CSSDyadicGates (156/156 public theorems audited in Audit.lean, 16 private theorems, 61 public definitions/structures/inductives, 1 private definition = 234 total named declarations across 6 library modules). Settled Dual-ISA (x86_64 and aarch64) replays verified the pre-scrub reference archive (23f65ba6...) with byte-identical cross-ISA digest f1baf953... (passing lake --wfail build CSSDyadicGates Audit, lake env leanchecker -v CSSDyadicGates, lake env leanchecker -v --fresh Audit, and 22/22 fail-closed negative controls). Six Lean library modules received strictly 47 comment-only public-hygiene edits (edited_lean_code_lines = 0; see source_edits.json). Post-comment-scrub x86_64-only verification proved 100% byte-identical compiled kernel declarations before and after all 47 comment edits via leanexport (27,623,649 bytes, 550,587 lines, SHA-256 f89429f3...), verified all 4,053 exported declarations with 0 typechecker errors using the independent Rust kernel nanoda 0.4.31 (standard axioms only), preserved the exact 156-theorem axiom digest (88707b66...), and passed full offline verify.py --with-lean on a 0555/0444 read-only copy from / (12/12 paired semantic twins accepted, 20/20 genuine semantic/source mutants refused).",
+ "lean": "4.37.0",
+ "lean_commit": "8ace68f13a4e75a6379035dc8cb6366221ca8c1d",
+ "toolchain": "leanprover/lean4:v4.37.0",
+ "dependencies": [],
+ "total_theorems": 156,
+ "private_theorems": 16,
+ "total_theorems_incl_private": 172,
+ "public_definitions": 61,
+ "private_definitions": 1,
+ "total_named_declarations": 234,
+ "audited_count": 156,
+ "in_audit_lean": 156,
+ "not_in_audit_lean": [],
+ "theorems_by_file": {
+  "CSSDyadicGates/BinCode.lean": 54,
+  "CSSDyadicGates/PhaseLattice.lean": 57,
+  "CSSDyadicGates/IsolationBounds.lean": 9,
+  "CSSDyadicGates/DistanceShortening.lean": 12,
+  "CSSDyadicGates/SharpnessFamilies.lean": 11,
+  "CSSDyadicGates/QECBenchmarks.lean": 13
+ },
+ "standard_axioms_used": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "nonstandard_axioms": [],
+ "forbidden_tokens_in_code": [],
+ "leanchecker_mode": "fresh Audit and package CSSDyadicGates across Dual-ISA pre-scrub and x86_64 post-scrub",
+ "leanchecker_fresh_pass": true,
+ "author_dual_isa_runs": [
+  {
+   "isa": "x86_64",
+   "scope": "settled pre-scrub reference archive (23f65ba6...)",
+   "date": "2026-12-29",
+   "verdict": "PASS",
+   "complete": true,
+   "archive_sha256": "23f65ba6119053d80a8f3a529ed09b4b760656848a3885c1e5cd28fdcc60ff28",
+   "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+   "theorems_audited": 156,
+   "leanchecker_package_pass": true,
+   "leanchecker_fresh_pass": true,
+   "historical_negative_controls": "10/10 Lean mutants paired with 10/10 accepted twins + 12/12 exact-integer Python negative controls (22/22 total, zero tautologies; expanded in this public package to 12/12 paired semantic twins + 20/20 Lean mutants and 32/32 verify_all single-fault controls)",
+   "cross_isa_digest": "f1baf953f58379ff89da3d63ed38185f118f59a903b3bddeb8cdf5d2747aa851",
+   "timings_s": {
+    "build": 12.08,
+    "leanchecker_pkg": 5.232,
+    "leanchecker_fresh_audit": 48.774,
+    "audit_axioms": 0.197,
+    "total": 107.068
+   }
+  },
+  {
+   "isa": "aarch64",
+   "scope": "settled pre-scrub reference archive (23f65ba6...)",
+   "date": "2026-12-29",
+   "verdict": "PASS",
+   "complete": true,
+   "archive_sha256": "23f65ba6119053d80a8f3a529ed09b4b760656848a3885c1e5cd28fdcc60ff28",
+   "lean_version": "Lean (version 4.37.0, aarch64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+   "theorems_audited": 156,
+   "leanchecker_package_pass": true,
+   "leanchecker_fresh_pass": true,
+   "historical_negative_controls": "10/10 Lean mutants paired with 10/10 accepted twins + 12/12 exact-integer Python negative controls (22/22 total, zero tautologies; expanded in this public package to 12/12 paired semantic twins + 20/20 Lean mutants and 32/32 verify_all single-fault controls)",
+   "cross_isa_digest": "f1baf953f58379ff89da3d63ed38185f118f59a903b3bddeb8cdf5d2747aa851",
+   "timings_s": {
+    "build": 15.735,
+    "leanchecker_pkg": 8.311,
+    "leanchecker_fresh_audit": 77.163,
+    "audit_axioms": 0.359,
+    "total": 164.08
+   }
+  }
+ ],
+ "comment_edits_checked_by_export": {
+  "isa": "x86_64",
+  "qualification": "x86_64-only post-comment-scrub equivalence and independent Rust kernel check",
+  "command": "lake env leanexport CSSDyadicGates -- <156 public theorems>",
+  "exported_roots": 156,
+  "bytes": 27623649,
+  "lines": 550587,
+  "sources_sha256_of_sums_before": "4f48f914fa66bc48eea48152aaa7a1fc4489e5d240f40c8e114b5856613f499c",
+  "sources_sha256_of_sums_after": "f5a80d79cc2a197fdd7d1067cd4c42ab31490bb4b2b9e2663c18a14400d577f0",
+  "export_sha256_before": "f89429f3f445f6641d28183026da2548c1da0a5b4828c29f05f802cb2e44d51d",
+  "export_sha256_after": "f89429f3f445f6641d28183026da2548c1da0a5b4828c29f05f802cb2e44d51d",
+  "axiom_audit_156_sha256_before_and_after": "88707b66e9de785736ffefd85dad8d1c4e7ac3a6be5d0498a98be136d157fe42",
+  "second_kernel": {
+   "name": "nanoda",
+   "version": "0.4.31",
+   "isa": "x86_64",
+   "qualification": "x86_64-only post-comment-scrub check",
+   "type_errors": 0,
+   "declarations": 4053,
+   "wall_s": 10.425,
+   "axioms_permitted": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  }
+ },
+ "replay_of_these_files": {
+  "program": "verify.py --with-lean (offline fake-elan shim, 0555/0444 read-only tree from /)",
+  "qualification": "x86_64-only post-comment-scrub replay alongside settled Dual-ISA pre-scrub suite",
+  "status": "complete",
+  "missing": [],
+  "runs": [
+   {
+    "isa": "x86_64",
+    "qualification": "x86_64-only post-comment-scrub local offline verification",
+    "date": "2026-12-30",
+    "verdict": "PASS",
+    "exit_code": 0,
+    "files": "exact read-only files of lean/ (0555/0444)",
+    "sources_sha256_of_sums": "f5a80d79cc2a197fdd7d1067cd4c42ab31490bb4b2b9e2663c18a14400d577f0",
+    "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+    "theorems_audited": 156,
+    "axioms_sha256": "88707b66e9de785736ffefd85dad8d1c4e7ac3a6be5d0498a98be136d157fe42",
+    "leanchecker_fresh_pass": true,
+    "planted_false_refused": true,
+    "corrupted_olean_refused": true,
+    "twins_accepted": "12/12",
+    "mutants_refused": "20/20",
+    "verify_all_controls_refused": "32/32",
+    "digest": "91c60f711fd02fd50976e150a4cc55d48c6bafeb19217516c37f876c3ac2357d",
+    "seconds": {
+     "build": 185.549,
+     "axioms": 0.652,
+     "leanchecker_fresh": 378.279,
+     "planted_control": 3.862,
+     "corrupt_olean_control": 2.049,
+     "mutants": 285.87
+    },
+    "total_wall_s": 877.433
+   }
+  ]
+ },
+ "sources_sha256_of_sums_rule": "SHA-256 of sorted '<sha256>  ./<rel>\\n' lines over all 11 files in lean/",
+ "sources_sha256_of_sums": "f5a80d79cc2a197fdd7d1067cd4c42ab31490bb4b2b9e2663c18a14400d577f0",
+ "sources_sha256": {
+  "Audit.lean": "40c3cdb7651e32b9bccbab0227b1406ad5b219b855ea75e70d16f9659d37c0a1",
+  "CSSDyadicGates.lean": "5ca51521313bc3c21e71e90059b1072374078a7fa530b6fab75340792b64f0fa",
+  "CSSDyadicGates/BinCode.lean": "ce353d48a5c3c27b47824079a5ab8b90ba7d0fe387141d72c548a114a9742893",
+  "CSSDyadicGates/DistanceShortening.lean": "6e09efd8b46ee4691cf721529482280a86f07077686504f1a537d9567b795322",
+  "CSSDyadicGates/IsolationBounds.lean": "8419a5679ec1c7e10e839996eff3f4ecc4ffdf212aa43ae957f7e36a1a8918b3",
+  "CSSDyadicGates/PhaseLattice.lean": "3056865db8b89a7dd3abb744d3a1f41edea2f96ef48fdf370400fc6c8700b4e9",
+  "CSSDyadicGates/QECBenchmarks.lean": "80eb8f0bf5d7f1a77e5da781c477e7e81c282cb8919f32ca8fb64423f83b00a0",
+  "CSSDyadicGates/SharpnessFamilies.lean": "eda62608485b886a0ba41f76642a2b6e1a56ad6702101a9fffbbb30aa508cdb1",
+  "lake-manifest.json": "26d9168573d816647835f4b620fc50b047d2b392066164fbfde2db2214a301f7",
+  "lakefile.toml": "92bb312558098343178b861fc127da28bd3fd8004ff73f3a83541b85af401629",
+  "lean-toolchain": "32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e"
+ },
+ "axioms": {
+  "CSSDyadicGates.BinCode.basis_inCode": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "CSSDyadicGates.BinCode.encode_unit": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "CSSDyadicGates.BinCode.encode_xor": [
+   "Quot.sound"
+  ],
+  "CSSDyadicGates.BinCode.encode_zero": [
+   "Quot.sound"
+  ],
+  "CSSDyadicGates.BinCode.exists_shortened_subcode": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "CSSDyadicGates.BinCode.shorten_one_coord": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "CSSDyadicGates.BinCode.xor_inCode": [
+   "Quot.sound"
+  ],
+  "CSSDyadicGates.BinCode.zero_inCode": [
+   "Quot.sound"
+  ],
+  "CSSDyadicGates.CSSCode.C2_dualDistGe3_of_C1_dualDistGe3_and_DZGe3": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "CSSDyadicGates.CSSCode.andFold_eval": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "CSSDyadicGates.CSSCode.andFold_inLattice": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "CSSDyadicGates.CSSCode.clifford_only_of_overlap_two": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "CSSDyadicGates.CSSCode.coordZero_iff": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "CSSDyadicGates.CSSCode.coordsAgree_iff": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "CSSDyadicGates.CSSCode.dyadic_at_of_isolation": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "CSSDyadicGates.CSSCode.dyadic_at_of_pow2_unit": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "CSSDyadicGates.CSSCode.dyadic_collapse_of_dZ_ge_3": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "CSSDyadicGates.CSSCode.dyadic_of_C2_dualDist": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "CSSDyadicGates.CSSCode.dyadic_of_dZ_ge_2_RK": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "CSSDyadicGates.CSSCode.dyadic_of_qldpc_check_weight": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "CSSDyadicGates.CSSCode.exact_dyadic_lattice_duality": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "CSSDyadicGates.CSSCode.exact_uniform_rotation_divisibility": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "CSSDyadicGates.CSSCode.exists_isolation_le_wt_sub_one": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "CSSDyadicGates.CSSCode.exists_isolation_of_support_span": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "CSSDyadicGates.CSSCode.exists_merged_reduction": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "CSSDyadicGates.CSSCode.exists_sep_one_zero": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "CSSDyadicGates.CSSCode.inLattice_dot_isInt": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "CSSDyadicGates.CSSCode.inLattice_gen_C2": [
+   "Quot.sound"
+  ],
+  "CSSDyadicGates.CSSCode.inLattice_gen_two_and": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "CSSDyadicGates.CSSCode.inLattice_smulInt": [
+   "Quot.sound",
+   "propext"
+  ],
+  "CSSDyadicGates.CSSCode.inLattice_sub": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "CSSDyadicGates.CSSCode.inLattice_sumBin": [],
+  "CSSDyadicGates.CSSCode.isDyadic_of_C2_dualDist": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "CSSDyadicGates.CSSCode.logicalPhaseDyadic_of_isDyadic": [],
+  "CSSDyadicGates.CSSCode.pauli_only_of_overlap_one": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "CSSDyadicGates.CSSCode.pow2_sub_one_unit_inLattice_of_subcode": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "CSSDyadicGates.PhaseGrp.add_left_cancel": [],
+  "CSSDyadicGates.PhaseGrp.add_zero": [],
+  "CSSDyadicGates.PhaseGrp.dotInt_add": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "CSSDyadicGates.PhaseGrp.dotInt_neg": [],
+  "CSSDyadicGates.PhaseGrp.dotInt_sub": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "CSSDyadicGates.PhaseGrp.dotInt_unit": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "CSSDyadicGates.PhaseGrp.dotInt_zero": [],
+  "CSSDyadicGates.PhaseGrp.isIntVal_add": [],
+  "CSSDyadicGates.PhaseGrp.isIntVal_neg": [],
+  "CSSDyadicGates.PhaseGrp.isIntVal_smulInt": [
+   "propext"
+  ],
+  "CSSDyadicGates.PhaseGrp.isIntVal_sub": [],
+  "CSSDyadicGates.PhaseGrp.isIntVal_zero": [],
+  "CSSDyadicGates.PhaseGrp.neg_add": [],
+  "CSSDyadicGates.PhaseGrp.neg_add_dist": [],
+  "CSSDyadicGates.PhaseGrp.neg_neg": [],
+  "CSSDyadicGates.PhaseGrp.neg_unique": [],
+  "CSSDyadicGates.PhaseGrp.neg_zero": [],
+  "CSSDyadicGates.PhaseGrp.ofInt_sub": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "CSSDyadicGates.PhaseGrp.smulInt_add_left": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "CSSDyadicGates.PhaseGrp.smulInt_add_right": [],
+  "CSSDyadicGates.PhaseGrp.smulInt_neg_left": [],
+  "CSSDyadicGates.PhaseGrp.smulInt_neg_one": [],
+  "CSSDyadicGates.PhaseGrp.smulInt_neg_right": [],
+  "CSSDyadicGates.PhaseGrp.smulInt_ofInt": [
+   "propext"
+  ],
+  "CSSDyadicGates.PhaseGrp.smulInt_one": [],
+  "CSSDyadicGates.PhaseGrp.smulInt_sub_left": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "CSSDyadicGates.PhaseGrp.smulInt_zero": [],
+  "CSSDyadicGates.PhaseGrp.smulInt_zero_vec": [],
+  "CSSDyadicGates.PhaseGrp.smulNat_add_left": [],
+  "CSSDyadicGates.PhaseGrp.smulNat_add_right": [],
+  "CSSDyadicGates.PhaseGrp.smulNat_mul": [
+   "propext"
+  ],
+  "CSSDyadicGates.PhaseGrp.smulNat_neg": [],
+  "CSSDyadicGates.PhaseGrp.smulNat_ofInt": [
+   "propext"
+  ],
+  "CSSDyadicGates.PhaseGrp.smulNat_one": [],
+  "CSSDyadicGates.PhaseGrp.smulNat_zero": [],
+  "CSSDyadicGates.PhaseGrp.smulNat_zero_vec": [],
+  "CSSDyadicGates.PhaseGrp.sum_add": [],
+  "CSSDyadicGates.PhaseGrp.sum_congr": [],
+  "CSSDyadicGates.PhaseGrp.sum_ite_eq": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "CSSDyadicGates.PhaseGrp.sum_neg": [],
+  "CSSDyadicGates.PhaseGrp.sum_smulInt": [],
+  "CSSDyadicGates.PhaseGrp.sum_sub": [],
+  "CSSDyadicGates.PhaseGrp.sum_zero": [],
+  "CSSDyadicGates.andVec_assoc": [
+   "Quot.sound"
+  ],
+  "CSSDyadicGates.andVec_comm": [
+   "Quot.sound"
+  ],
+  "CSSDyadicGates.andVec_self": [
+   "Quot.sound"
+  ],
+  "CSSDyadicGates.bb_pauli_only_of_origin_shifts": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "CSSDyadicGates.bitInt_eq_sign": [],
+  "CSSDyadicGates.bitInt_xor": [],
+  "CSSDyadicGates.color8_exact_p2": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "CSSDyadicGates.dotMod2_comm": [],
+  "CSSDyadicGates.dotMod2_unit_left": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "CSSDyadicGates.dotMod2_unit_right": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "CSSDyadicGates.dotMod2_xor_left": [],
+  "CSSDyadicGates.dotMod2_xor_right": [],
+  "CSSDyadicGates.finList_length": [
+   "propext"
+  ],
+  "CSSDyadicGates.finList_nodup": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "CSSDyadicGates.golayCode_exact_p1": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "CSSDyadicGates.ibmBB108_pauli_only": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "CSSDyadicGates.ibmBB144_gross_pauli_only": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "CSSDyadicGates.ibmBB288_two_gross_pauli_only": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "CSSDyadicGates.ibmBB72_pauli_only": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "CSSDyadicGates.ibmBB90_pauli_only": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "CSSDyadicGates.ibmBB_canonical_pauli_only": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "CSSDyadicGates.int_subgroup_duality": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "CSSDyadicGates.mem_finList": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "CSSDyadicGates.natBit_vecToNat": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "CSSDyadicGates.popParity_vecToNat": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "CSSDyadicGates.qMk_eq_iff": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "CSSDyadicGates.qMk_isIntVal_iff": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "CSSDyadicGates.qPhaseGrp_smulInt_mul": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "CSSDyadicGates.qPhaseGrp_smulInt_qDivNat_mul": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "CSSDyadicGates.qPhaseGrp_smulInt_qMk": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "CSSDyadicGates.qPhaseGrp_smulNat_qDivNat": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "CSSDyadicGates.qrm15_exact_p2": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "CSSDyadicGates.qrm31_exact_p3": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "CSSDyadicGates.qrmCode_C2_dualDistGe3": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "CSSDyadicGates.qrmCode_dZ_ge_3": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "CSSDyadicGates.qrmCode_sharp_exact": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "CSSDyadicGates.rmCode_dZ_ge_2": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "CSSDyadicGates.rmCode_sharp_exact": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "CSSDyadicGates.signBool_xor": [],
+  "CSSDyadicGates.snocBool_castSucc": [
+   "propext"
+  ],
+  "CSSDyadicGates.snocBool_last": [
+   "propext"
+  ],
+  "CSSDyadicGates.steane7_exact_p1": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "CSSDyadicGates.sumBin_add": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "CSSDyadicGates.sumBin_congr": [],
+  "CSSDyadicGates.sumBin_const": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "CSSDyadicGates.sumBin_mul_left": [
+   "propext"
+  ],
+  "CSSDyadicGates.sumBin_sign_linear_nonzero": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "CSSDyadicGates.sumBin_sign_linear_zero": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "CSSDyadicGates.sumBin_sign_mul_bit": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "CSSDyadicGates.sumBin_sub": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "CSSDyadicGates.sumBin_xor_shift": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "CSSDyadicGates.sumFinInt_add": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "CSSDyadicGates.sumFinInt_congr": [],
+  "CSSDyadicGates.sumFinInt_ite_eq": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "CSSDyadicGates.sumFinInt_mul_left": [
+   "propext"
+  ],
+  "CSSDyadicGates.sumFinInt_pow2_eq_sumBin": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "CSSDyadicGates.sumFinInt_zero": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "CSSDyadicGates.sumFinNat_congr": [],
+  "CSSDyadicGates.toric18_pauli_only": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "CSSDyadicGates.toric_stars_pauli_only": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "CSSDyadicGates.vecToNat_lt": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "CSSDyadicGates.vecToNat_natToVec": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "CSSDyadicGates.wt_ge_three": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "CSSDyadicGates.wt_ge_two": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "CSSDyadicGates.wt_pos_of_ne_zero": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "CSSDyadicGates.wt_unit": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "CSSDyadicGates.wt_xor_le": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "CSSDyadicGates.wt_zero": [],
+  "CSSDyadicGates.xorFin_congr": [],
+  "CSSDyadicGates.xorFin_false": [],
+  "CSSDyadicGates.xorFin_ite_eq": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "CSSDyadicGates.xorFin_xor": [],
+  "CSSDyadicGates.xorVec_assoc": [
+   "Quot.sound"
+  ],
+  "CSSDyadicGates.xorVec_comm": [
+   "Quot.sound"
+  ],
+  "CSSDyadicGates.xorVec_self": [
+   "Quot.sound"
+  ],
+  "CSSDyadicGates.xorVec_zero_left": [
+   "Quot.sound"
+  ],
+  "CSSDyadicGates.xorVec_zero_right": [
+   "Quot.sound"
+  ]
+ }
+}

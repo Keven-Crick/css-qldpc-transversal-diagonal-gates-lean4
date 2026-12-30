@@ -1,0 +1,446 @@
+% Verified Bibliography for:
+% "Distance-Shortening Collapse, Local Isolation Bounds, and Pauli-Only No-Go
+%  Theorems for Transversal Diagonal Gates on CSS and qLDPC Codes in Pure-Init
+%  Lean 4"
+% 35 entries -- live-verified on 2026-12-30 against arXiv Atom XML API,
+% Crossref API, Zenodo API, and GitHub repositories (Version and Concept DOIs
+% wrapped in \doi{...} inside note on every misc Zenodo entry). Pure ASCII;
+% zero unverified citations; zero internal identifiers.
+
+% =============================================================================
+% Section A: Direct Target Preprint and Theorem-Level Prior-Art Overlaps
+%            (4 entries)
+% =============================================================================
+
+@misc{ReddyKashyap2026PhysicalZ,
+  author        = {Reddy, K. Sai Mineesh and Kashyap, Navin},
+  title         = {Physical {$Z$}-Rotations Suffice to Transversally Realize Logical Diagonal Gates in {CSS} Codes},
+  howpublished  = {arXiv preprint \texttt{arXiv:2612.42545v1}},
+  year          = {2026},
+  month         = dec,
+  eprint        = {2612.42545},
+  archivePrefix = {arXiv},
+  primaryClass  = {quant-ph},
+  url           = {https://arxiv.org/abs/2612.42545v1},
+  note          = {26 Dec 2026; Theorems~1--2 reduce single-block transversal diagonal gates to physical $Z$-rotations; Lemma~15 (eq.~7, p.~11) gives the additive preservation criterion. For $d_Z\ge2$, $k_1\ge2$, Theorem~3 gives $p\le k_1-2$ for a representative, directly for the input if $d(C_1^\perp)\ge3$; see Sec.~III and Example~3 for the repair of Anderson--Jochym-O'Connor (2016). Remark~2 gives logical $p\le k_2-1$; Sec.~VIII asks for the smallest sufficient exponent}
+}
+
+@misc{CampsMorenoLopezMatthewsRengaswamySanJose2026,
+  author        = {Camps-Moreno, Eduardo and L{\'o}pez, Hiram H. and Matthews, Gretchen L. and Rengaswamy, Narayanan and San-Jos{\'e}, Rodrigo},
+  title         = {Transversal gates for quantum {CSS} codes},
+  howpublished  = {arXiv preprint \texttt{arXiv:2601.21514v2}},
+  year          = {2026},
+  month         = oct,
+  eprint        = {2601.21514},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.IT},
+  url           = {https://arxiv.org/abs/2601.21514v2},
+  note          = {29 Jan 2026, rev.~31 Oct 2026; Theorem~III.2 (pp.~5--6) proves iterated 2-adic Schur-product closure mod $N = 2^\ell$ (extended to the integer lattice $\Lambda(C_1, C_2)$ in \texttt{andFold\_inLattice}); Corollary~III.5 (p.~7) establishes the exact uniform-rotation divisibility criterion formalized in \texttt{exact\_uniform\_rotation\_divisibility}; Examples~III.6, III.8, III.16 analyze $\mathrm{RM}(0, m) \subseteq \mathrm{RM}(1, m)$}
+}
+
+@misc{EharaHaruna2026StructureAngle,
+  author        = {Ehara, Koki and Haruna, Junichi},
+  title         = {Structure theorem and angle bound for transversal gates of quantum codes},
+  howpublished  = {arXiv preprint \texttt{arXiv:2612.16341v1}},
+  year          = {2026},
+  month         = dec,
+  eprint        = {2612.16341},
+  archivePrefix = {arXiv},
+  primaryClass  = {quant-ph},
+  url           = {https://arxiv.org/abs/2612.16341v1},
+  note          = {10 Dec 2026; Theorem~1 (p.~2) and Supplemental Lemmas~S2--S3 (pp.~8--9) establish general integer-lattice Pontryagin duality $L/I \cong Q_{\mathrm{conn}}^\perp / Q_{\mathrm{supp}}^\perp \cong \mathrm{Hom}(Q_{\mathrm{supp}}/Q_{\mathrm{conn}}, U(1))$ for arbitrary quantum codes (compare the independent pure-\texttt{Init} rational separation proof using classical logic and the CSS specialization in \texttt{exact\_dyadic\_lattice\_duality}); Theorem~3 proves a total angle lower bound $W(\theta) \ge d_{\mathrm{diag}}/2$}
+}
+
+@misc{Aikio2026CSSCheckWeightThresholds,
+  author        = {Aikio, Antton},
+  title         = {Check-Weight Thresholds for Transversal Diagonal Gates in {CSS} Codes},
+  howpublished  = {GitHub repository \texttt{nj-aikio/css-check-weight-thresholds}},
+  year          = {2026},
+  month         = nov,
+  url           = {https://github.com/nj-aikio/css-check-weight-thresholds},
+  note          = {Lean~4.28.0 formalization (1,356 theorems); proves exact check-weight thresholds under $d_Z \ge 4$ ($w_X \le 5 \Rightarrow$ Pauli, $w_X \le 11 \Rightarrow$ Clifford, uniform $S/T \Rightarrow w_X \ge 8, 16$), complementary to our general $d(C_1^\perp) \ge 3$ bound $p \le w_X - 2$ and overlap-1 Pauli-only theorems}
+}
+
+% =============================================================================
+% Section B: Contemporary 2025--2026 CSS Transversal Diagonal Gate and qLDPC
+%            Literature (12 entries)
+% =============================================================================
+
+@misc{ReddyKashyap2026Realizing,
+  author        = {Reddy, K. Sai Mineesh and Kashyap, Navin},
+  title         = {Realizing Logical Diagonal Gates via Transversal Physical {$Z$}-Rotations in {CSS} Codes},
+  howpublished  = {arXiv preprint \texttt{arXiv:2608.19094v5}},
+  year          = {2026},
+  month         = oct,
+  eprint        = {2608.19094},
+  archivePrefix = {arXiv},
+  primaryClass  = {quant-ph},
+  url           = {https://arxiv.org/abs/2608.19094v5},
+  note          = {19 Aug 2026, rev.~2 Oct 2026; characterization and appending framework for realizing target logical diagonal gates via dyadic physical $Z$-rotations}
+}
+
+@article{Haruna2026HomologicalPTEP,
+  author        = {Haruna, Junichi},
+  title         = {Homological Origin of the Transversal Implementability of Logical Diagonal Gates in Quantum {CSS} Codes},
+  journal       = {Progress of Theoretical and Experimental Physics},
+  year          = {2026},
+  volume        = {2026},
+  number        = {8},
+  pages         = {083A03},
+  doi           = {10.1093/ptep/ptag133},
+  note          = {Preprint \texttt{arXiv:2602.14499v3} (16 Feb 2026, rev.~30 Aug 2026); companion Smith-normal-form feasibility checker at \texttt{https://github.com/junichiharuna/bockstein-gate-check}}
+}
+
+@misc{EharaHaruna2026HomologicalClifford,
+  author        = {Ehara, Koki and Haruna, Junichi},
+  title         = {Homological classification of logical diagonal gates in the {Clifford} hierarchy},
+  howpublished  = {arXiv preprint \texttt{arXiv:2611.39364v2}},
+  year          = {2026},
+  month         = dec,
+  eprint        = {2611.39364},
+  archivePrefix = {arXiv},
+  primaryClass  = {quant-ph},
+  url           = {https://arxiv.org/abs/2611.39364v2},
+  note          = {29 Nov 2026, rev.~16 Dec 2026; homological classification of diagonal Clifford-hierarchy circuits; Proposition~7 constructs intra-block two-qubit $CZ$ on the 2D Toric code (contrasting with our single-qubit $p = 0$ no-go)}
+}
+
+@misc{Bauer2026DiagonalGateFinder,
+  author        = {Bauer, Andreas},
+  title         = {Finding diagonal logical gates in {CSS} codes and circuits},
+  howpublished  = {arXiv preprint \texttt{arXiv:2607.26477v1}},
+  year          = {2026},
+  month         = jul,
+  eprint        = {2607.26477},
+  archivePrefix = {arXiv},
+  primaryClass  = {quant-ph},
+  url           = {https://arxiv.org/abs/2607.26477v1},
+  note          = {29 Jul 2026; $O(n^3)$ 2-group pullback-kernel algorithm for finite CSS codes including Toric and Bivariate Bicycle examples; software at \texttt{https://github.com/andibau13/diagonal-gate-finder}}
+}
+
+@misc{HeZhangHuangZeng2026SSLP,
+  author        = {He, Xi and Zhang, Chao and Huang, Shilin and Zeng, Bei},
+  title         = {Finite Classification of Transversal Diagonal Gates Beyond Stabilizer Codes},
+  howpublished  = {arXiv preprint \texttt{arXiv:2610.29955v1}},
+  year          = {2026},
+  month         = oct,
+  eprint        = {2610.29955},
+  archivePrefix = {arXiv},
+  primaryClass  = {quant-ph},
+  url           = {https://arxiv.org/abs/2610.29955v1},
+  note          = {21 Oct 2026; Lean~4 finite physical-order bounds and SSLP classification beyond stabilizer codes; companion repository \texttt{https://github.com/xh-xihe/sslp-classification}}
+}
+
+@misc{Prakash2026Singleton,
+  author        = {Prakash, Shiroman},
+  title         = {A {Singleton} bound for codes with transversal non-{Clifford} gates, and a {Tsfasman--Vl\u{a}du\c{t}--Zink} construction for large alphabets},
+  howpublished  = {arXiv preprint \texttt{arXiv:2612.00424v1}},
+  year          = {2026},
+  month         = nov,
+  eprint        = {2612.00424},
+  archivePrefix = {arXiv},
+  primaryClass  = {quant-ph},
+  url           = {https://arxiv.org/abs/2612.00424v1},
+  note          = {30 Nov 2026; transversal Singleton bound $(t - 1)K_\tau + t(d_Z - 1) \le N + t - 2$ for degree-$t$ diagonal CSS gates}
+}
+
+@misc{KuehnkeEisert2026Optimality,
+  author        = {Kuehnke, Eric J. and Eisert, Jens},
+  title         = {Optimality of {CSS} codes with transversal non-{Clifford} gates under full logical action},
+  howpublished  = {arXiv preprint \texttt{arXiv:2612.16818v1}},
+  year          = {2026},
+  month         = dec,
+  eprint        = {2612.16818},
+  archivePrefix = {arXiv},
+  primaryClass  = {quant-ph},
+  url           = {https://arxiv.org/abs/2612.16818v1},
+  note          = {10 Dec 2026; reduces general stabilizer codes with full logical action to CSS codes and establishes dyadic existence without specifying a tight exponent $p$}
+}
+
+@misc{GuzmanVegaJimenezCervantesSarmientoRosales2026,
+  author        = {Guzm{\'a}n-Vega, Jos{\'e} Alberto and Jim{\'e}nez-Cervantes, Juan Carlos and Sarmiento-Rosales, Eliseo},
+  title         = {{Schur} saturation and the {Clifford} ceiling in qudit {CSS} codes},
+  howpublished  = {arXiv preprint \texttt{arXiv:2611.31953v1}},
+  year          = {2026},
+  month         = nov,
+  eprint        = {2611.31953},
+  archivePrefix = {arXiv},
+  primaryClass  = {quant-ph},
+  url           = {https://arxiv.org/abs/2611.31953v1},
+  note          = {24 Nov 2026; proves a Clifford ceiling ($p \le 2$) in odd-prime qudit symmetric spectral CSS codes via Schur saturation}
+}
+
+@misc{LiLiHanZhengLiu2026AddressableT,
+  author        = {Li, Yiming and Li, Zimu and Han, Zhengyi and Zheng, Han and Liu, Zi-Wen},
+  title         = {Addressable {$T$} Gates on Good Quantum {LDPC} Codes via {$p$}-adic {Chern--Simons} Theory},
+  howpublished  = {arXiv preprint \texttt{arXiv:2612.39619v1}},
+  year          = {2026},
+  month         = dec,
+  eprint        = {2612.39619},
+  archivePrefix = {arXiv},
+  primaryClass  = {quant-ph},
+  url           = {https://arxiv.org/abs/2612.39619v1},
+  note          = {23 Dec 2026; constructs good qLDPC codes with addressable transversal $R_\ell$ gates on a restricted logical subspace where complementary logical qubits are fixed in $|0\rangle$ (Sec.~2.1), contrasting with full-codespace single-block preservation}
+}
+
+@misc{LiangChen2026SelfDualBB,
+  author        = {Liang, Zijian and Chen, Yu-An},
+  title         = {Self-dual bivariate bicycle codes with transversal {Clifford} gates},
+  howpublished  = {arXiv preprint \texttt{arXiv:2510.05211v2}},
+  year          = {2026},
+  month         = jan,
+  eprint        = {2510.05211},
+  archivePrefix = {arXiv},
+  primaryClass  = {quant-ph},
+  url           = {https://arxiv.org/abs/2510.05211v2},
+  note          = {6 Oct 2025, rev.~11 Jan 2026; constructs weight-8 self-dual Bivariate Bicycle codes admitting transversal $S$ ($p \ge 1$) and $H$, illustrating that avoiding overlap-1 check intersections is essential to escape the $p = 0$ no-go of weight-6 IBM BB codes}
+}
+
+@article{EberhardtSteffan2025BBFold,
+  author        = {Eberhardt, Jens Niklas and Steffan, Vincent},
+  title         = {Logical Operators and Fold-Transversal Gates of Bivariate Bicycle Codes},
+  journal       = {IEEE Transactions on Information Theory},
+  year          = {2025},
+  volume        = {71},
+  number        = {2},
+  pages         = {1140--1152},
+  doi           = {10.1109/TIT.2024.3521638},
+  note          = {Preprint \texttt{arXiv:2407.03973v1} (4 Jul 2024); constructs fold-transversal Clifford gates on Bivariate Bicycle codes (e.g., $[[98,6,12]]$, $[[162,8,12]]$), which require qubit permutations/two-qubit fold gates outside the single-block single-qubit $Z$-rotation model}
+}
+
+@misc{FuZhengLiLiu2025ProductNoGo,
+  author        = {Fu, Esther Xiaozhen and Zheng, Han and Li, Zimu and Liu, Zi-Wen},
+  title         = {No-go theorems for logical gates on product quantum codes},
+  howpublished  = {arXiv preprint \texttt{arXiv:2507.16797v2}},
+  year          = {2025},
+  month         = oct,
+  eprint        = {2507.16797},
+  archivePrefix = {arXiv},
+  primaryClass  = {quant-ph},
+  url           = {https://arxiv.org/abs/2507.16797v2},
+  note          = {22 Jul 2025, rev.~16 Oct 2025; Clifford-hierarchy limitations for product quantum codes}
+}
+
+% =============================================================================
+% Section C: Foundational QEC, CSS, Bivariate Bicycle, and Transversal Gate
+%            Literature (14 entries)
+% =============================================================================
+
+@article{BravyiCrossGambettaMaslovRallYoder2024,
+  author        = {Bravyi, Sergey and Cross, Andrew W. and Gambetta, Jay M. and Maslov, Dmitri and Rall, Patrick and Yoder, Theodore J.},
+  title         = {High-threshold and low-overhead fault-tolerant quantum memory},
+  journal       = {Nature},
+  year          = {2024},
+  volume        = {627},
+  number        = {8005},
+  pages         = {778--782},
+  doi           = {10.1038/s41586-024-07107-7},
+  note          = {Preprint \texttt{arXiv:2308.07915v2} (15 Aug 2023, rev.~21 Feb 2024); introduces the five Table~1 / Table~3 Bivariate Bicycle codes ($[[72,12,6]]$, $[[90,8,10]]$, $[[108,8,10]]$, $[[144,12,12]]$, $[[288,12,18]]$) certified $p = 0$ in \texttt{QECBenchmarks.lean}}
+}
+
+@article{AndersonJochymOConnor2016,
+  author        = {Anderson, Jonas T. and Jochym-O'Connor, Tomas},
+  title         = {Classification of transversal gates in qubit stabilizer codes},
+  journal       = {Quantum Information and Computation},
+  year          = {2016},
+  volume        = {16},
+  number        = {9--10},
+  pages         = {771--802},
+  doi           = {10.26421/QIC16.9-10-3},
+  note          = {Preprint \texttt{arXiv:1409.8320v1} (29 Sep 2014); Theorem~1's dyadic classification was refuted and repaired under $d(C_1^\perp) \ge 3$ by Reddy and Kashyap (\texttt{arXiv:2612.42545v1}, Sec.~III and Example~3)}
+}
+
+@article{RengaswamyCalderbankNewmanPfister2020,
+  author        = {Rengaswamy, Narayanan and Calderbank, Robert and Newman, Michael and Pfister, Henry D.},
+  title         = {On Optimality of {CSS} Codes for Transversal {$T$}},
+  journal       = {IEEE Journal on Selected Areas in Information Theory},
+  year          = {2020},
+  volume        = {1},
+  number        = {2},
+  pages         = {499--514},
+  doi           = {10.1109/JSAIT.2020.3012914},
+  note          = {Preprint \texttt{arXiv:1910.09333v3} (21 Oct 2019, rev.~18 Aug 2021); quadratic form diagonal (QFD) characterization and CSS-$T$ / triorthogonal optimality}
+}
+
+@article{HuLiangCalderbank2022Quantum,
+  author        = {Hu, Jingzhen and Liang, Qingzhong and Calderbank, Robert},
+  title         = {Designing the Quantum Channels Induced by Diagonal Gates},
+  journal       = {Quantum},
+  year          = {2022},
+  volume        = {6},
+  pages         = {802},
+  doi           = {10.22331/q-2022-09-08-802}
+}
+
+@misc{HuLiangCalderbank2022Divisible,
+  author        = {Hu, Jingzhen and Liang, Qingzhong and Calderbank, Robert},
+  title         = {Divisible Codes for Quantum Computation},
+  howpublished  = {arXiv preprint \texttt{arXiv:2204.13176v1}},
+  year          = {2022},
+  month         = apr,
+  eprint        = {2204.13176},
+  archivePrefix = {arXiv},
+  primaryClass  = {quant-ph},
+  url           = {https://arxiv.org/abs/2204.13176v1},
+  note          = {27 Apr 2022; Corollary~7 characterizes divisible CSS codes supporting transversal diagonal gates}
+}
+
+@article{HuLiangCalderbank2025AcadQuantum,
+  author        = {Hu, Jingzhen and Liang, Qingzhong and Calderbank, Robert},
+  title         = {Climbing the diagonal {Clifford} hierarchy},
+  journal       = {Academia Quantum},
+  year          = {2025},
+  volume        = {2},
+  number        = {4},
+  doi           = {10.20935/acadquant7957}
+}
+
+@article{WebsterQuintavalleBartlett2023,
+  author        = {Webster, Mark A. and Quintavalle, Armanda O. and Bartlett, Stephen D.},
+  title         = {Transversal diagonal logical operators for stabiliser codes},
+  journal       = {New Journal of Physics},
+  year          = {2023},
+  volume        = {25},
+  number        = {10},
+  pages         = {103018},
+  doi           = {10.1088/1367-2630/acfc5f},
+  note          = {Preprint \texttt{arXiv:2303.15615v2} (27 Mar 2023, rev.~26 Apr 2023); XP stabilizer formalism and diagonal logical operator algorithms}
+}
+
+@article{Haah2018Divisible,
+  author        = {Haah, Jeongwan},
+  title         = {Towers of generalized divisible quantum codes},
+  journal       = {Physical Review A},
+  year          = {2018},
+  volume        = {97},
+  number        = {4},
+  pages         = {042327},
+  doi           = {10.1103/PhysRevA.97.042327},
+  note          = {Preprint \texttt{arXiv:1709.08658v2} (25 Sep 2017, rev.~5 Apr 2018)}
+}
+
+@article{EastinKnill2009,
+  author        = {Eastin, Bryan and Knill, Emanuel},
+  title         = {Restrictions on Transversal Encoded Quantum Gate Sets},
+  journal       = {Physical Review Letters},
+  year          = {2009},
+  volume        = {102},
+  number        = {11},
+  pages         = {110502},
+  doi           = {10.1103/PhysRevLett.102.110502},
+  note          = {Preprint \texttt{arXiv:0811.4262v2} (26 Nov 2008, rev.~9 Jul 2009)}
+}
+
+@article{BravyiKoenig2013,
+  author        = {Bravyi, Sergey and K{\"o}nig, Robert},
+  title         = {Classification of Topologically Protected Gates for Local Stabilizer Codes},
+  journal       = {Physical Review Letters},
+  year          = {2013},
+  volume        = {110},
+  number        = {17},
+  pages         = {170503},
+  doi           = {10.1103/PhysRevLett.110.170503},
+  note          = {Preprint \texttt{arXiv:1206.1609v1} (7 Jun 2012)}
+}
+
+@article{JochymOConnorKubicaYoder2018,
+  author        = {Jochym-O'Connor, Tomas and Kubica, Aleksander and Yoder, Theodore J.},
+  title         = {Disjointness of Stabilizer Codes and Limitations on Fault-Tolerant Logical Gates},
+  journal       = {Physical Review X},
+  year          = {2018},
+  volume        = {8},
+  number        = {2},
+  pages         = {021047},
+  doi           = {10.1103/PhysRevX.8.021047},
+  note          = {Preprint \texttt{arXiv:1710.07256v1} (19 Oct 2017)}
+}
+
+@article{BurtonBrowne2022HGP,
+  author        = {Burton, Simon and Browne, Dan},
+  title         = {Limitations on Transversal Gates for Hypergraph Product Codes},
+  journal       = {IEEE Transactions on Information Theory},
+  year          = {2022},
+  volume        = {68},
+  number        = {3},
+  pages         = {1772--1781},
+  doi           = {10.1109/TIT.2021.3131043},
+  note          = {Preprint \texttt{arXiv:2012.05842v1} (10 Dec 2020)}
+}
+
+@article{CalderbankShor1996,
+  author        = {Calderbank, A. R. and Shor, Peter W.},
+  title         = {Good quantum error-correcting codes exist},
+  journal       = {Physical Review A},
+  year          = {1996},
+  volume        = {54},
+  number        = {2},
+  pages         = {1098--1105},
+  doi           = {10.1103/PhysRevA.54.1098}
+}
+
+@article{Steane1996,
+  author        = {Steane, Andrew},
+  title         = {Multiple-particle interference and quantum error correction},
+  journal       = {Proceedings of the Royal Society of London. Series A: Mathematical, Physical and Engineering Sciences},
+  year          = {1996},
+  volume        = {452},
+  number        = {1954},
+  pages         = {2551--2577},
+  doi           = {10.1098/rspa.1996.0136}
+}
+
+% =============================================================================
+% Section D: Formal Verification Foundation and Companion Pure-Init Lean 4
+%            QEC Releases (5 entries)
+% =============================================================================
+
+@inproceedings{deMouraUllrich2021Lean4,
+  author        = {de Moura, Leonardo and Ullrich, Sebastian},
+  title         = {The {Lean}~4 Theorem Prover and Programming Language},
+  booktitle     = {Automated Deduction -- CADE 28},
+  series        = {Lecture Notes in Computer Science},
+  volume        = {12699},
+  pages         = {625--635},
+  publisher     = {Springer},
+  year          = {2021},
+  doi           = {10.1007/978-3-030-79876-5_37}
+}
+
+@misc{Carneiro2024Lean4Lean,
+  author        = {Carneiro, Mario},
+  title         = {{Lean4Lean}: Verifying a Typechecker for {Lean}, in {Lean}},
+  howpublished  = {arXiv preprint \texttt{arXiv:2403.14064v3}},
+  year          = {2024},
+  month         = mar,
+  eprint        = {2403.14064},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.PL},
+  url           = {https://arxiv.org/abs/2403.14064v3},
+  note          = {21 Mar 2024, rev.~14 Sep 2025; independent kernel verification and typechecker specification for Lean~4}
+}
+
+@misc{Crick2026NonbinaryNonCSS,
+  author        = {Crick, Keven},
+  title         = {Prime-Qudit and Binary 4-Block Strictly Non-{LC-CSS} {qLDPC} Codes: Pure {Lean}~4 Obstructions, Dual-{ISA} Exact Distance Certificates, and Code-Capacity / Circuit-Level {BP+OSD} Decoding},
+  howpublished  = {Zenodo},
+  year          = {2026},
+  month         = dec,
+  note          = {Version~1.1.1 (20 Dec 2026), \doi{10.5281/zenodo.25449303}; Concept DOI \doi{10.5281/zenodo.25440582}}
+}
+
+@misc{Crick2026SurfaceStripe,
+  author        = {Crick, Keven},
+  title         = {Exact Selectors for the Distance-5 Rotated Surface Code: Line-Parity Recovery, Certified Correlated Lookup, and a Dual-{ISA} {Lean}~4 Replay},
+  howpublished  = {Zenodo},
+  year          = {2026},
+  month         = dec,
+  note          = {Version~1.0.0 (20 Dec 2026), \doi{10.5281/zenodo.25457922}; Concept DOI \doi{10.5281/zenodo.25457921}}
+}
+
+@misc{Crick2026Weight8TwoBatch,
+  author        = {Crick, Keven},
+  title         = {qec-weight8-twobatch: Two-Batch Adaptive Syndrome Scheduling for Seven Weight-8 Non-{CSS} {qLDPC} Codes in the Static Data-plus-Readout 2-Fault Model},
+  howpublished  = {Zenodo},
+  year          = {2026},
+  month         = dec,
+  note          = {Version~1.0.0 (20 Dec 2026), \doi{10.5281/zenodo.25451062}; Concept DOI \doi{10.5281/zenodo.25451061}}
+}

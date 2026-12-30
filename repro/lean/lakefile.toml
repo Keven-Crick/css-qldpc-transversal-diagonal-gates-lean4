@@ -1,0 +1,9 @@
+name = "CSSDyadicGates"
+version = "0.1.0"
+defaultTargets = ["CSSDyadicGates"]
+
+[[lean_lib]]
+name = "CSSDyadicGates"
+
+[[lean_lib]]
+name = "Audit"

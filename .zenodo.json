@@ -1,0 +1,23 @@
+{
+  "title": "Distance-Shortening Collapse, Local Isolation Bounds, and Pauli-Only No-Go Theorems for Transversal Diagonal Gates on CSS and qLDPC Codes in Pure-Init Lean 4",
+  "upload_type": "publication",
+  "publication_type": "other",
+  "description": "Version 1.0.0. A paper and pure-Init Lean 4 formalization of angle bounds for single-block transversal diagonal gates. Shortening gives a direct physical grid under a classical dual-distance hypothesis; coordinate merging instead bounds equivalent representatives and logical phases. Local intersections force Pauli rotations on square toric stars and five IBM bivariate bicycle systems. Includes proof sources, recorded kernel checks and offline verification scripts. Version DOI: 10.5281/zenodo.25774545. Concept DOI: 10.5281/zenodo.25774544. Repository: https://github.com/Keven-Crick/css-qldpc-transversal-diagonal-gates-lean4.",
+  "creators": [
+    {
+      "name": "Crick, Keven",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0005-1705-5205"
+    }
+  ],
+  "keywords": [
+    "quantum error correction",
+    "CSS codes",
+    "qLDPC",
+    "transversal gates",
+    "Lean 4",
+    "integer lattices"
+  ],
+  "license": "apache-2.0",
+  "version": "1.0.0"
+}

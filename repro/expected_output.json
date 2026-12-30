@@ -1,0 +1,42 @@
+{
+ "about": "Exact zero-float integer and rational verification targets for css-qldpc-transversal-diagonal-gates-lean4 (verified by verify_all.py).",
+ "rm_codes_dZ_2": {
+  "m2": {"n": 4, "k": 2, "k1": 3, "k2": 1, "dX": 2, "dZ": 2, "dC1p": 4, "dC2p": 2, "p_rk": 1, "p_exact": 1, "logical_nonzero": {"3": "1/2"}},
+  "m3": {"n": 8, "k": 3, "k1": 4, "k2": 1, "dX": 4, "dZ": 2, "dC1p": 4, "dC2p": 2, "p_rk": 2, "p_exact": 2, "logical_nonzero": {"7": "1/2"}},
+  "m4": {"n": 16, "k": 4, "k1": 5, "k2": 1, "dX": 8, "dZ": 2, "dC1p": 4, "dC2p": 2, "p_rk": 3, "p_exact": 3, "logical_nonzero": {"15": "1/2"}}
+ },
+ "qrm_codes_dZ_3": {
+  "m3": {"n": 7, "k": 1, "k1": 4, "k2": 3, "dX": 3, "dZ": 3, "dC1p": 4, "dC2p": 3, "p_rk": 2, "p_short": 1, "p_exact": 1},
+  "m4": {"n": 15, "k": 1, "k1": 5, "k2": 4, "dX": 7, "dZ": 3, "dC1p": 4, "dC2p": 3, "p_rk": 3, "p_short": 2, "p_exact": 2},
+  "m5": {"n": 31, "k": 1, "k1": 6, "k2": 5, "dX": 15, "dZ": 3, "dC1p": 4, "dC2p": 3, "p_rk": 4, "p_short": 3, "p_exact": 3}
+ },
+ "distance_shortening_benchmarks": {
+  "RM24_RM14_16_6_4": {"n": 16, "k": 6, "k1": 11, "k2": 5, "dX": 4, "dZ": 4, "dC1p": 8, "dC2p": 4, "p_rk": 9, "p_short": 2, "p_exact": 1},
+  "Hamming_15_7_3": {"n": 15, "k": 7, "k1": 11, "k2": 4, "dX": 3, "dZ": 3, "dC1p": 8, "dC2p": 3, "p_rk": 9, "p_short": 2, "p_exact": 1},
+  "Golay_23_1_7": {"n": 23, "k": 1, "k1": 12, "k2": 11, "dX": 7, "dZ": 7, "dC1p": 8, "dC2p": 7, "p_rk": 10, "p_short": 5, "p_exact": 1, "cyclic_iso_verified": 23}
+ },
+ "toric_codes_pauli_only": {
+  "L3": {"n": 18, "k": 2, "d": 3, "p_rk": 8, "p_exact": 0, "isolated_edges": 18},
+  "L4": {"n": 32, "k": 2, "d": 4, "p_rk": 15, "p_exact": 0, "isolated_edges": 32},
+  "L5": {"n": 50, "k": 2, "d": 5, "p_rk": 24, "p_exact": 0, "isolated_edges": 50}
+ },
+ "ibm_bb_codes": {
+  "IBM_72_12_6": {"n": 72, "k": 12, "k1": 42, "k2": 30, "p_rk": 40, "p_exact": 0, "isolated_qubits": 72},
+  "IBM_90_8_10": {"n": 90, "k": 8, "k1": 49, "k2": 41, "p_rk": 47, "p_exact": 0, "isolated_qubits": 90},
+  "IBM_108_8_10": {"n": 108, "k": 8, "k1": 58, "k2": 50, "p_rk": 56, "p_exact": 0, "isolated_qubits": 108},
+  "IBM_144_12_12": {"n": 144, "k": 12, "k1": 78, "k2": 66, "p_rk": 76, "p_exact": 0, "isolated_qubits": 144},
+  "IBM_288_12_18": {"n": 288, "k": 12, "k1": 150, "k2": 138, "p_rk": 148, "p_exact": 0, "isolated_qubits": 288},
+  "BB_canon_4_4_k0": {"n": 32, "k": 0, "k1": 16, "k2": 16, "p_rk": 14, "p_exact": 0, "isolated_qubits": 32},
+  "BB_canon_5_5_k0": {"n": 50, "k": 0, "k1": 25, "k2": 25, "p_rk": 23, "p_exact": 0, "isolated_qubits": 50}
+ },
+ "scope_counterexamples": {
+  "zero_padded_steane_8_1_3": {"n": 8, "k": 1, "k1": 4, "k2": 3, "dX": 3, "dZ": 3, "dC1p": 1, "dC2p": 1, "preserves_non_dyadic_third": true},
+  "rk_example3_21_1_3": {"n": 21, "k": 1, "k1": 4, "k2": 3, "dZ": 3, "preserves_uniform_1_12": true, "merged_p_exact": 1}
+ },
+ "hnf_lattice_duality_crosscheck": {
+  "steane7_4e0_in_lambda": true,
+  "steane7_2e0_in_lambda": false,
+  "qrm15_8e0_in_lambda": true,
+  "qrm15_4e0_in_lambda": false
+ }
+}

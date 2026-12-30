@@ -1,0 +1,373 @@
+{
+ "about": "Exact provenance of lean/ relative to the settled Dual-ISA reference archive (23f65ba6..., 11 Lean/build files; pre-scrub nested SHA256SUMS superseded by repro/SHA256SUMS). Zero Lean definitions, theorem statements, proofs, imports, or options were modified (edited_lean_code_lines = 0). Five files (Audit.lean, CSSDyadicGates.lean, lake-manifest.json, lakefile.toml, lean-toolchain) are 100% byte-identical; 6 Lean library modules received strictly 47 comment-only public-hygiene edits (removing pre-publication internal tracking labels, correcting Reddy-Kashyap arXiv:2612.42545v1 locators to Lemma 15 eq. (7) / Theorem 3 / Remark 2, crediting Camps-Moreno et al. arXiv:2601.21514v2 Thm III.2 & Cor III.5 and Ehara-Haruna arXiv:2612.16341v1 Thm 1, removing IsolationBounds.lean's unmechanized weakly self-dual p <= w_X - 3 comment, aligning docstring identifiers, clarifying injective Z -> G PhaseGrp scope, and disclosing k = 0 pairs in ibmBB_canonical_pauli_only). Pre-publication internal tag lines record before_sha256 instead of raw internal text. verify_all.py verifies that every edited line sits strictly inside a Lean comment and checks sha256_without_comments on all 6 edited Lean files. Compiled kernel declarations were independently proved 100% byte-identical before and after all 47 comment edits via leanexport (27,623,649 bytes, 550,587 lines, SHA-256 f89429f3...) on x86_64 and checked with 0 typechecker errors by the independent Rust kernel nanoda 0.4.31 (4,053 declarations, standard axioms only), alongside the settled Dual-ISA pre-scrub cross-ISA digest (f1baf953...).",
+ "reference_archive": {
+  "sha256": "23f65ba6119053d80a8f3a529ed09b4b760656848a3885c1e5cd28fdcc60ff28",
+  "files": 11,
+  "note": "Pre-scrub archive contained 11 Lean/build files plus nested SHA256SUMS (superseded by repro/SHA256SUMS).",
+  "sources_sha256_of_sums_before": "4f48f914fa66bc48eea48152aaa7a1fc4489e5d240f40c8e114b5856613f499c",
+  "sources_sha256_of_sums_after": "f5a80d79cc2a197fdd7d1067cd4c42ab31490bb4b2b9e2663c18a14400d577f0"
+ },
+ "edited_lean_code_lines": 0,
+ "edited_lean_comment_lines": 47,
+ "compiled_declaration_equivalence": {
+  "isa": "x86_64",
+  "qualification": "x86_64-only post-comment-scrub equivalence and independent Rust kernel check alongside the settled Dual-ISA (x86_64 and aarch64) pre-scrub replay suite",
+  "exporter": "leanexport (Lean 4.37.0)",
+  "exported_roots": 156,
+  "export_bytes": 27623649,
+  "export_lines": 550587,
+  "export_sha256_before": "f89429f3f445f6641d28183026da2548c1da0a5b4828c29f05f802cb2e44d51d",
+  "export_sha256_after": "f89429f3f445f6641d28183026da2548c1da0a5b4828c29f05f802cb2e44d51d",
+  "axiom_audit_156_sha256_before": "88707b66e9de785736ffefd85dad8d1c4e7ac3a6be5d0498a98be136d157fe42",
+  "axiom_audit_156_sha256_after": "88707b66e9de785736ffefd85dad8d1c4e7ac3a6be5d0498a98be136d157fe42",
+  "dual_isa_prescrub_cross_isa_digest": "f1baf953f58379ff89da3d63ed38185f118f59a903b3bddeb8cdf5d2747aa851",
+  "nanoda_version": "0.4.31",
+  "nanoda_declarations": 4053,
+  "nanoda_type_errors": 0,
+  "nanoda_wall_s": 10.425,
+  "nanoda_permitted_axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "unchanged": {
+  "Audit.lean": "40c3cdb7651e32b9bccbab0227b1406ad5b219b855ea75e70d16f9659d37c0a1",
+  "CSSDyadicGates.lean": "5ca51521313bc3c21e71e90059b1072374078a7fa530b6fab75340792b64f0fa",
+  "lake-manifest.json": "26d9168573d816647835f4b620fc50b047d2b392066164fbfde2db2214a301f7",
+  "lakefile.toml": "92bb312558098343178b861fc127da28bd3fd8004ff73f3a83541b85af401629",
+  "lean-toolchain": "32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e"
+ },
+ "edited_comments_only": {
+  "CSSDyadicGates/BinCode.lean": {
+   "why": "Comment-only public hygiene (removed pre-publication internal tracking label from author header comment).",
+   "sha256_before": "bdf6f91a5e65673da740b9ab2ee7a26eff1e7fba457c9215e5e959b906fc3991",
+   "sha256_now": "ce353d48a5c3c27b47824079a5ab8b90ba7d0fe387141d72c548a114a9742893",
+   "sha256_without_comments": "0aa0fddebba46446d160432e8416dfc27c8d0a63edcc72d0865004e35ed7f13f",
+   "lines": [
+    {
+     "line": 6,
+     "before_sha256": "ae09a9bbd27c354a541c389e9dcd8c530ccfce4616bfe898ad067ccddbf80cd1",
+     "now": "Author: Keven Crick",
+     "redacted_reason": "pre-publication internal tracking label removed from author header comment"
+    }
+   ]
+  },
+  "CSSDyadicGates/DistanceShortening.lean": {
+   "why": "Comment-only public hygiene (removed internal tracking labels; corrected Reddy-Kashyap arXiv:2612.42545v1 locators from thm:dyadic / Remark 3 to Theorem 3 / Remark 2; credited Ehara-Haruna arXiv:2612.16341v1 Thm 1 on Theorem 3a and Camps-Moreno et al. arXiv:2601.21514v2 Cor III.5 on Theorem 3b; aligned int_subgroup_duality identifier; clarified injective Z -> G PhaseGrp wording).",
+   "sha256_before": "d0a0533ae0a0bb5e167e8e0506ec4cb3c2e4ad3e9abd35201a4d340d6de9b964",
+   "sha256_now": "6e09efd8b46ee4691cf721529482280a86f07077686504f1a537d9567b795322",
+   "sha256_without_comments": "444b116ed788b6d1431f9f1ae48bad2c73a3da61a54184b3d1b7fdabbda6da16",
+   "lines": [
+    {
+     "line": 6,
+     "before_sha256": "ae09a9bbd27c354a541c389e9dcd8c530ccfce4616bfe898ad067ccddbf80cd1",
+     "now": "Author: Keven Crick",
+     "redacted_reason": "pre-publication internal tracking label removed from author header comment"
+    },
+    {
+     "line": 9,
+     "before_sha256": "1463d85242177f29e671ef4a884f2ee139cbba9133961ea33a78bccdb2e96a6c",
+     "now": "Proves **Theorems 2 and 3** (plus a pure-`Init` formalization of Reddy\u2013Kashyap `arXiv:2612.42545v1`'s",
+     "redacted_reason": "pre-publication internal tracking label removed from theorem header comment"
+    },
+    {
+     "line": 18,
+     "before": "   This slashes Reddy\u2013Kashyap's `k_1 - 2` from `10` to `5` on Golay `[[23,1,7]]`, from `9` to `2`",
+     "now": "   This lowers Reddy\u2013Kashyap's `k_1 - 2` from `10` to `5` on Golay `[[23,1,7]]`, from `9` to `2`",
+     "reason": "neutralized wording in module docstring"
+    },
+    {
+     "line": 22,
+     "before": "   torsion-free `PhaseGrp G` (including `\u211d`!) and preserving `\u03b1 : Fin n \u2192 G`, there exists",
+     "now": "   `PhaseGrp G` (injective `\u2124 \u21aa G`, including `\u211d`) and preserving `\u03b1 : Fin n \u2192 G`, there exists",
+     "reason": "clarified PhaseGrp hypothesis matches injective Z -> G"
+    },
+    {
+     "line": 25,
+     "before": "   Reddy\u2013Kashyap Theorem `thm:dyadic` AND Remark 3 from `k_1 - 2` to `k_2 - 2`)!",
+     "now": "   Reddy\u2013Kashyap Theorem 3 (`k_1 - 2`) and Remark 2 (`k_2 - 1`) to `k_2 - 2`)!",
+     "reason": "corrected Reddy-Kashyap locators from thm:dyadic and Remark 3 to Theorem 3 and Remark 2 (k_2 - 1)"
+    },
+    {
+     "line": 26,
+     "before": "4. **Reddy\u2013Kashyap Theorem `thm:dyadic` (`dyadic_of_dZ_ge_2_RK`):**",
+     "now": "4. **Reddy\u2013Kashyap Theorem 3 (`dyadic_of_dZ_ge_2_RK`):**",
+     "reason": "replaced internal LaTeX label thm:dyadic with Theorem 3"
+    },
+    {
+     "line": 29,
+     "before": "5. **Theorem 3a (`exact_lattice_duality` & `exact_dyadic_lattice_duality`):**",
+     "now": "5. **Theorem 3a (`int_subgroup_duality` & `exact_dyadic_lattice_duality`; cf. Ehara\u2013Haruna `2612.16341v1` Thm 1):**",
+     "reason": "aligned int_subgroup_duality identifier and credited Ehara-Haruna (arXiv:2612.16341v1) Theorem 1"
+    },
+    {
+     "line": 33,
+     "before": "6. **Theorem 3b (`exact_uniform_rotation_divisibility`):**",
+     "now": "6. **Theorem 3b (`exact_uniform_rotation_divisibility`; formalizes Camps-Moreno et al. `2601.21514v2` Cor III.5):**",
+     "reason": "credited Camps-Moreno et al. (arXiv:2601.21514v2) Corollary III.5"
+    },
+    {
+     "line": 123,
+     "before": "torsion-free `PhaseGrp G` (including `\u211d`!), EVERY preserving `\u03b1 : Fin n \u2192 G`, and EVERY qubit `j`:",
+     "now": "`PhaseGrp G` (injective `\u2124 \u21aa G`, including `\u211d`), EVERY preserving `\u03b1 : Fin n \u2192 G`, and EVERY qubit `j`:",
+     "reason": "clarified PhaseGrp hypothesis matches injective Z -> G"
+    },
+    {
+     "line": 193,
+     "before": "For **EVERY** CSS code `Q : CSSCode n k1 k2` with `Q.DZGe 3` and `2 \u2264 k2`, **EVERY** torsion-free",
+     "now": "For **EVERY** CSS code `Q : CSSCode n k1 k2` with `Q.DZGe 3` and `2 \u2264 k2`, **EVERY**",
+     "reason": "clarified PhaseGrp hypothesis matches injective Z -> G"
+    },
+    {
+     "line": 197,
+     "before": "This simultaneously tightens BOTH Reddy\u2013Kashyap Theorem `thm:dyadic` AND Remark 3 from `k_1 - 2`",
+     "now": "This simultaneously tightens Reddy\u2013Kashyap Theorem 3 (`k_1 - 2`) and Remark 2 (`k_2 - 1`)",
+     "reason": "corrected Reddy-Kashyap locators from thm:dyadic and Remark 3 to Theorem 3 and Remark 2"
+    },
+    {
+     "line": 217,
+     "before": "/-- **Full Pure-`Init` Proof of Reddy\u2013Kashyap Theorem `thm:dyadic` (`dyadic_of_dZ_ge_2_RK`):**",
+     "now": "/-- **Pure-`Init` Formalization of Reddy\u2013Kashyap Theorem 3 (`dyadic_of_dZ_ge_2_RK`):**",
+     "reason": "replaced internal LaTeX label thm:dyadic with Theorem 3"
+    },
+    {
+     "line": 218,
+     "before": "For EVERY CSS code `Q : CSSCode n k1 k2` with `Q.DZGe 2` and `2 \u2264 k1`, EVERY torsion-free",
+     "now": "For EVERY CSS code `Q : CSSCode n k1 k2` with `Q.DZGe 2` and `2 \u2264 k1`, EVERY",
+     "reason": "clarified PhaseGrp hypothesis matches injective Z -> G"
+    },
+    {
+     "line": 631,
+     "before": "/-- **Theorem 3a (Exact 2-Adic Phase-Lattice Duality, `exact_dyadic_lattice_duality`):**",
+     "now": "/-- **Theorem 3a (Exact 2-Adic Phase-Lattice Duality, `exact_dyadic_lattice_duality`; cf. Ehara\u2013Haruna `2612.16341v1` Thm 1):**",
+     "reason": "credited Ehara-Haruna (arXiv:2612.16341v1) Theorem 1 on Theorem 3a"
+    },
+    {
+     "line": 635,
+     "before": "**EVERY** torsion-free `PhaseGrp G`, including `\u211d`!)! -/",
+     "now": "**EVERY** `PhaseGrp G` with injective `\u2124 \u21aa G`, including `\u211d`)! -/",
+     "reason": "clarified PhaseGrp hypothesis matches injective Z -> G"
+    },
+    {
+     "line": 652,
+     "before": "/-- **Theorem 3b (Exact Uniform-Rotation Divisibility Characterization, `exact_uniform_rotation_divisibility`):**",
+     "now": "/-- **Theorem 3b (Uniform-Rotation Divisibility, `exact_uniform_rotation_divisibility`; Camps-Moreno et al. `2601.21514v2` Cor III.5):**",
+     "reason": "credited Camps-Moreno et al. (arXiv:2601.21514v2) Corollary III.5 on Theorem 3b"
+    }
+   ]
+  },
+  "CSSDyadicGates/IsolationBounds.lean": {
+   "why": "Comment-only public hygiene (removed internal tracking labels; credited Camps-Moreno et al. arXiv:2601.21514v2 Thm III.2 on andFold_inLattice; aligned exists_isolation_of_support_span identifier; replaced unmechanized weakly self-dual p <= w_X - 3 comment with explicit pointer to mechanized dyadic_of_qldpc_check_weight).",
+   "sha256_before": "a8bd85e6154727991f03a2a1c162b7314ea5ba617689480618468df3f0641a1d",
+   "sha256_now": "8419a5679ec1c7e10e839996eff3f4ecc4ffdf212aa43ae957f7e36a1a8918b3",
+   "sha256_without_comments": "47f7f05abb95147a1e48265f4ec7387e7113ccbe3ebc7c7b565ee7c91f36a35a",
+   "lines": [
+    {
+     "line": 6,
+     "before_sha256": "ae09a9bbd27c354a541c389e9dcd8c530ccfce4616bfe898ad067ccddbf80cd1",
+     "now": "Author: Keven Crick",
+     "redacted_reason": "pre-publication internal tracking label removed from author header comment"
+    },
+    {
+     "line": 9,
+     "before_sha256": "9b53fdd0b0bae79bd4ba16531bcc14545d8cbca6285a0aa4c2cdc2af19a3af23",
+     "now": "Proves **Theorems 1 and 4**:",
+     "redacted_reason": "pre-publication internal tracking label removed from module header comment"
+    },
+    {
+     "line": 10,
+     "before": "1. **`andFold_inLattice` (Exact 2-Adic Schur-Product Closure):**",
+     "now": "1. **`andFold_inLattice` (2-Adic Schur-Product Closure; extends Camps-Moreno et al. `arXiv:2601.21514v2` Thm III.2 to `\u2124^n`):**",
+     "reason": "credited Camps-Moreno, Lopez, Matthews, Rengaswamy, and San-Jose (arXiv:2601.21514v2) Theorem III.2"
+    },
+    {
+     "line": 17,
+     "before": "3. **`isolation_of_support_span` (Theorem 1b \u2014 Universal Dominance Over Support Dimension & `k1 - 2`):**",
+     "now": "3. **`exists_isolation_of_support_span` (Theorem 1b \u2014 Dominance Over Support Dimension & `k1 - 2`):**",
+     "reason": "aligned docstring identifier with actual theorem exists_isolation_of_support_span"
+    },
+    {
+     "line": 23,
+     "before": "   - If `Q` is weakly self-dual (`C2 \u2286 C1^\u22a5`, i.e., `\u2200 u \u2208 C1, x \u2208 C2, dotMod2 u x = false`),",
+     "now": "   - See `dyadic_of_qldpc_check_weight` (`p \u2264 w_X - 2`) for the mechanized qLDPC check-weight corollary",
+     "reason": "removed unmechanized weakly self-dual p <= w_X - 3 note so it is never mistaken for a mechanized theorem"
+    },
+    {
+     "line": 24,
+     "before": "     then `r_j \u2264 wt(x) - 2` (for `wt(x) \u2265 2`), giving **`p \u2264 w_X - 3`**!",
+     "now": "     (no weakly self-dual `p \u2264 w_X - 3` refinement is mechanized in this module).",
+     "reason": "explicitly noted that no weakly self-dual p <= w_X - 3 refinement is mechanized in this module"
+    },
+    {
+     "line": 62,
+     "before": "/-- **Exact 2-Adic Schur-Product Closure (`andFold_inLattice`):**",
+     "now": "/-- **2-Adic Schur-Product Closure (`andFold_inLattice`; extends Camps-Moreno et al. `arXiv:2601.21514v2` Thm III.2):**",
+     "reason": "credited Camps-Moreno et al. (arXiv:2601.21514v2) Theorem III.2 on andFold_inLattice"
+    }
+   ]
+  },
+  "CSSDyadicGates/PhaseLattice.lean": {
+   "why": "Comment-only public hygiene (removed internal tracking label; aligned module-header identifiers Preserves/InLattice/inLattice_dot_isInt/dyadic_at_of_pow2_unit; clarified PhaseGrp requires injective Z -> G; corrected Reddy-Kashyap arXiv:2612.42545v1 locator from Lemma 1 to Lemma 15 eq. (7)).",
+   "sha256_before": "de7bfa54d0e3830b5775cf54d2ad28ce75e8c5af98263ec311f38a489f8e83cf",
+   "sha256_now": "3056865db8b89a7dd3abb744d3a1f41edea2f96ef48fdf370400fc6c8700b4e9",
+   "sha256_without_comments": "9f631a796f6d392fbcfb0c2c66d5b1108f274462ef90e99ce1a09e3f308d6a51",
+   "lines": [
+    {
+     "line": 6,
+     "before_sha256": "ae09a9bbd27c354a541c389e9dcd8c530ccfce4616bfe898ad067ccddbf80cd1",
+     "now": "Author: Keven Crick",
+     "redacted_reason": "pre-publication internal tracking label removed from author header comment"
+    },
+    {
+     "line": 10,
+     "before": "1. `PhaseGrp G`: any torsion-free additive abelian group with integer embedding `ofInt : Int \u2192 G`",
+     "now": "1. `PhaseGrp G`: any additive abelian group with injective integer embedding `ofInt : Int \u2192 G`",
+     "reason": "clarified PhaseGrp requires injective Z -> G rather than full torsion-free G"
+    },
+    {
+     "line": 14,
+     "before": "3. `CSSCode n k1 k2`: binary CSS code `C2 \u2286 C1 \u2286 F_2^n`, `DZGe d` (`d_Z \u2265 d`), `PreservesCSS`,",
+     "now": "3. `CSSCode n k1 k2`: binary CSS code `C2 \u2286 C1 \u2286 F_2^n`, `DZGe d` (`d_Z \u2265 d`), `Preserves`,",
+     "reason": "aligned docstring identifier with actual definition Preserves"
+    },
+    {
+     "line": 16,
+     "before": "4. Inductive `InPhaseLattice C1 C2 : (Fin n \u2192 Int) \u2192 Prop` representing the exact integer lattice",
+     "now": "4. Inductive `InLattice Q : (Fin n \u2192 Int) \u2192 Prop` representing the exact integer lattice",
+     "reason": "aligned docstring identifier with actual inductive InLattice"
+    },
+    {
+     "line": 18,
+     "before": "5. **Lattice Soundness (`inPhaseLattice_dot_isInt`, `dyadic_of_pow2_unit_in_lattice`):**",
+     "now": "5. **Lattice Soundness (`inLattice_dot_isInt`, `dyadic_at_of_pow2_unit`):**",
+     "reason": "aligned docstring identifiers with actual theorems inLattice_dot_isInt and dyadic_at_of_pow2_unit"
+    },
+    {
+     "line": 30,
+     "before": "/-! ## Abstract Torsion-Free Phase Group (`PhaseGrp`) -/",
+     "now": "/-! ## Abstract Phase Group (`PhaseGrp`, injective `\u2124 \u21aa G`) -/",
+     "reason": "clarified section header to match injective Z -> G hypothesis"
+    },
+    {
+     "line": 502,
+     "before": "/-- `D_\u03b8` (`\u03b1 = \u03b8 / 2\u03c0`) preserves CSS code `Q` (Reddy\u2013Kashyap Lemma 1). -/",
+     "now": "/-- `D_\u03b8` (`\u03b1 = \u03b8 / 2\u03c0`) preserves CSS code `Q` (Reddy\u2013Kashyap `arXiv:2612.42545v1`, Lemma 15, eq. (7)). -/",
+     "reason": "corrected Reddy-Kashyap arXiv:2612.42545v1 locator from Lemma 1 to Lemma 15 eq. (7)"
+    },
+    {
+     "line": 581,
+     "before": "For EVERY torsion-free `PhaseGrp G` (including `\u211d` and `\u211a`!), EVERY preserving `\u03b1`, and EVERY",
+     "now": "For EVERY `PhaseGrp G` (injective `\u2124 \u21aa G`, including `\u211d` and `\u211a`), EVERY preserving `\u03b1`, and EVERY",
+     "reason": "clarified PhaseGrp hypothesis matches injective Z -> G"
+    }
+   ]
+  },
+  "CSSDyadicGates/QECBenchmarks.lean": {
+   "why": "Comment-only public hygiene (removed internal tracking labels; aligned ibmBB288_two_gross_pauli_only identifier; disclosed k = 0 pairs such as (4,4) and (5,5) in ibmBB_canonical_pauli_only docstring; neutralized phrasing).",
+   "sha256_before": "9b7640c6c41a10c5f51cb604afe967c3bad5245fe62696753b7dee7da20c2bcf",
+   "sha256_now": "80eb8f0bf5d7f1a77e5da781c477e7e81c282cb8919f32ca8fb64423f83b00a0",
+   "sha256_without_comments": "1e224e9c8c7435e72d21f294c12d126f9e5e2c9db2e448119ca3e2340dc1ec25",
+   "lines": [
+    {
+     "line": 6,
+     "before_sha256": "ae09a9bbd27c354a541c389e9dcd8c530ccfce4616bfe898ad067ccddbf80cd1",
+     "now": "Author: Keven Crick",
+     "redacted_reason": "pre-publication internal tracking label removed from author header comment"
+    },
+    {
+     "line": 9,
+     "before_sha256": "f1ee8a04fb4feefe7008960e130632677f72da563b10bbb76dc4c53e6c65735a",
+     "now": "Proves **Theorem 6** \u2014 concrete certified kernel theorems on standard QEC and qLDPC",
+     "redacted_reason": "pre-publication internal tracking label removed from theorem header comment"
+    },
+    {
+     "line": 24,
+     "before": "   IBM Two-Gross `[[288, 12, 18]]` (`ibmBB288_pauli_only`, `p_RK = 148 \u2192 p = 0`):**",
+     "now": "   IBM Two-Gross `[[288, 12, 18]]` (`ibmBB288_two_gross_pauli_only`, `p_RK = 148 \u2192 p = 0`):**",
+     "reason": "aligned docstring identifier with actual theorem ibmBB288_two_gross_pauli_only"
+    },
+    {
+     "line": 29,
+     "before": "   cyclic isolation `r_j \u2264 2`, slashing `p_RK = 10` by `10\u00d7` and `p_short = 5` by `5\u00d7`, AND exact",
+     "now": "   cyclic isolation `r_j \u2264 2`, lowering `p_RK = 10` and `p_short = 5` to exact `1`, AND exact",
+     "reason": "neutralized phrasing"
+    },
+    {
+     "line": 390,
+     "before": "- **IBM `[[72, 12, 6]]`** (`\u2113 = 6, m = 6`, slashing `p_RK = 40 \u2192 0`),",
+     "now": "- **IBM `[[72, 12, 6]]`** (`\u2113 = 6, m = 6`, lowering `p_RK = 40 \u2192 0`),",
+     "reason": "neutralized phrasing"
+    },
+    {
+     "line": 391,
+     "before": "- **IBM `[[108, 8, 10]]`** (`\u2113 = 9, m = 6`, slashing `p_RK = 56 \u2192 0`),",
+     "now": "- **IBM `[[108, 8, 10]]`** (`\u2113 = 9, m = 6`, lowering `p_RK = 56 \u2192 0`),",
+     "reason": "neutralized phrasing"
+    },
+    {
+     "line": 392,
+     "before": "- **IBM Gross `[[144, 12, 12]]`** (`\u2113 = 12, m = 6`, slashing `p_RK = 76 \u2192 0`),",
+     "now": "- **IBM Gross `[[144, 12, 12]]`** (`\u2113 = 12, m = 6`, lowering `p_RK = 76 \u2192 0`),",
+     "reason": "neutralized phrasing"
+    },
+    {
+     "line": 393,
+     "before": "and ALL larger `(\u2113 \u2265 4, m \u2265 4)` Bivariate Bicycle qLDPC codes with these polynomials! -/",
+     "now": "and all larger `(\u2113 \u2265 4, m \u2265 4)` pairs (note: some pairs such as `(4,4)` and `(5,5)` have `k = 0`). -/",
+     "reason": "disclosed that ibmBB_canonical_pauli_only includes k = 0 pairs such as (4,4) and (5,5)"
+    },
+    {
+     "line": 821,
+     "before": "   `IsDyadic P 1 \u03b1` (`4 \u2022 (\u03b1 j) \u2208 \u2124`, slashing `p_RK = 10` by `10\u00d7` and `p_short = 5` by `5\u00d7`!).",
+     "now": "   `IsDyadic P 1 \u03b1` (`4 \u2022 (\u03b1 j) \u2208 \u2124`, lowering `p_RK = 10` and `p_short = 5` to exact `1`).",
+     "reason": "neutralized phrasing"
+    }
+   ]
+  },
+  "CSSDyadicGates/SharpnessFamilies.lean": {
+   "why": "Comment-only public hygiene (removed internal tracking label; credited Camps-Moreno et al. arXiv:2601.21514v2 Ex. III.6/III.8 on rmCode; aligned toric_stars_pauli_only identifier; neutralized hype phrasing).",
+   "sha256_before": "958ac01efec71558c5fbfc1b4c91a7b484fc62884edddde04bac6acaa6eb9ead",
+   "sha256_now": "eda62608485b886a0ba41f76642a2b6e1a56ad6702101a9fffbbb30aa508cdb1",
+   "sha256_without_comments": "b7f625ef10bb1fa7d487c2f05a0fa0003c98d378cdeede09628e01740dba2fe0",
+   "lines": [
+    {
+     "line": 6,
+     "before_sha256": "ae09a9bbd27c354a541c389e9dcd8c530ccfce4616bfe898ad067ccddbf80cd1",
+     "now": "Author: Keven Crick",
+     "redacted_reason": "pre-publication internal tracking label removed from author header comment"
+    },
+    {
+     "line": 18,
+     "before": "     Reddy\u2013Kashyap's `d_Z = 2` bound `p = k_1 - 2` is **100% exact for every `m \u2265 2`**!",
+     "now": "     Reddy\u2013Kashyap's `d_Z = 2` bound `p = k_1 - 2` is exact for every `m \u2265 2` (cf. Camps-Moreno et al. `2601.21514v2` Ex. III.6/III.8).",
+     "reason": "credited Camps-Moreno et al. (arXiv:2601.21514v2) Ex. III.6/III.8 and neutralized phrasing"
+    },
+    {
+     "line": 27,
+     "before": "     proving our `d_Z \u2265 3` bound `p \u2264 k_2 - 2` is **100% exact both physically and logically for every `m \u2265 3`**!",
+     "now": "     proving our `d_Z \u2265 3` bound `p \u2264 k_2 - 2` is exact both physically and logically for every `m \u2265 3`!",
+     "reason": "neutralized hype phrasing"
+    },
+    {
+     "line": 28,
+     "before": "3. **Infinite All-`L \u2265 3` 2D Toric Code Pauli-Only No-Go (`toricCode_pauli_only`):**",
+     "now": "3. **Infinite All-`L \u2265 3` 2D Toric Code Pauli-Only No-Go (`toric_stars_pauli_only`):**",
+     "reason": "aligned docstring identifier with actual theorem toric_stars_pauli_only"
+    },
+    {
+     "line": 32,
+     "before": "     (`\u03b8 \u2208 \u03c0 \u2124^{2 L^2}`, **Pauli `Z` ONLY** \u2014 slashing Reddy\u2013Kashyap's `p = L^2 - 1 \u2192 \u221e` to exact `0`!).",
+     "now": "     (`\u03b8 \u2208 \u03c0 \u2124^{2 L^2}`, **Pauli `Z` ONLY** \u2014 reducing Reddy\u2013Kashyap's `p = L^2 - 1 \u2192 \u221e` to exact `0`!).",
+     "reason": "neutralized phrasing"
+    },
+    {
+     "line": 583,
+     "before": "   `IsDyadic P (m - 2) \u03b1` (`p \u2264 k_2 - 2`, strictly beating Reddy\u2013Kashyap's `k_1 - 2 = m - 1`!);",
+     "now": "   `IsDyadic P (m - 2) \u03b1` (`p \u2264 k_2 - 2`, strictly improving Reddy\u2013Kashyap's `k_1 - 2 = m - 1`);",
+     "reason": "neutralized phrasing"
+    }
+   ]
+  }
+ }
+}

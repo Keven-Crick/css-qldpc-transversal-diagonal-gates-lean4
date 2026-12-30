@@ -1,0 +1,230 @@
+{
+ "about": "Twenty genuine fail-closed semantic and proof-module mutants that Lean 4.37.0 must refuse; verify.py --with-lean compiles all 12 paired accepted twins (T01-T12) with exit code 0 and verifies that all 20 mutants (M01-M12 paired semantic probes plus S01-S08 direct library proof mutations) fail with the exact recorded diagnostic or target theorem. Zero cheap signature-mismatch checks are used.",
+ "begins_with": "import CSSDyadicGates\nopen CSSDyadicGates CSSCode\n\n",
+ "mutants": [
+  {
+   "id": "M01",
+   "twin_id": "T01",
+   "suite": "semantic_paired",
+   "what": "Theorem 2b (dyadic_collapse_of_dZ_ge_3) hypothesis 2 <= k2: holds at k2 = 2, fails at k2 = 1",
+   "uses": "CSSDyadicGates.CSSCode.dyadic_collapse_of_dZ_ge_3",
+   "accepted_with": "2",
+   "refused_with": "1",
+   "message": "omega could not prove the goal",
+   "false_because": "dyadic_collapse_of_dZ_ge_3 requires 2 <= k2 so that k2 - 2 is non-underflowing and shortening preserves a nontrivial subcode",
+   "text": "theorem pair_m01 {G : Type} (P : PhaseGrp G) {n k1 : Nat} (Q : CSSCode n k1 <?>)\n    (hdz3 : Q.DZGe 3) {α : Fin n → G} (hpres : Q.Preserves P α) :\n    (∃ α' : Fin n → G, Q.SameLogicalAction P α α' ∧ IsDyadic P (<?> - 2) α') ∧\n    Q.LogicalPhaseDyadic P (<?> - 2) α :=\n  Q.dyadic_collapse_of_dZ_ge_3 P hdz3 (by omega) hpres\n"
+  },
+  {
+   "id": "M02",
+   "twin_id": "T02",
+   "suite": "semantic_paired",
+   "what": "Theorem 2a (isDyadic_of_C2_dualDist) dual-distance threshold 3 <= d: holds at d = 3, fails at d = 2",
+   "uses": "CSSDyadicGates.CSSCode.isDyadic_of_C2_dualDist",
+   "accepted_with": "3",
+   "refused_with": "2",
+   "message": "omega could not prove the goal",
+   "false_because": "d(C2^perp) = 2 allows duplicate columns carrying cancelling continuous angles +-delta, violating direct physical dyadicity",
+   "text": "theorem pair_m02 {G : Type} (P : PhaseGrp G) {k1 : Nat} (Q : CSSCode 23 k1 11)\n    (hd : Q.C2.DualDistGe <?>) {α : Fin 23 → G} (hpres : Q.Preserves P α) :\n    IsDyadic P ((11 + 1) - <?>) α :=\n  Q.isDyadic_of_C2_dualDist P hd (by omega) (by omega) (by omega) hpres\n"
+  },
+  {
+   "id": "M03",
+   "twin_id": "T03",
+   "suite": "semantic_paired",
+   "what": "Theorem 2a (isDyadic_of_C2_dualDist) Singleton rank boundary d - 1 <= k2 at d = 7: holds at k2 = 6, fails at k2 = 5",
+   "uses": "CSSDyadicGates.CSSCode.isDyadic_of_C2_dualDist",
+   "accepted_with": "6",
+   "refused_with": "5",
+   "message": "omega could not prove the goal",
+   "false_because": "at d = 7, isDyadic_of_C2_dualDist requires d - 1 = 6 <= k2 so that (k2 + 1) - d is nonnegative without Nat truncation",
+   "text": "theorem pair_m03 {G : Type} (P : PhaseGrp G) {k1 : Nat} (Q : CSSCode 23 k1 <?>)\n    (hd : Q.C2.DualDistGe 7) {α : Fin 23 → G} (hpres : Q.Preserves P α) :\n    IsDyadic P ((<?> + 1) - 7) α :=\n  Q.isDyadic_of_C2_dualDist P hd (by omega) (by omega) (by omega) hpres\n"
+  },
+  {
+   "id": "M04",
+   "twin_id": "T04",
+   "suite": "semantic_paired",
+   "what": "Theorem 1b (dyadic_of_qldpc_check_weight) hypothesis 2 <= wX: holds at wX = 2, fails at wX = 1",
+   "uses": "CSSDyadicGates.CSSCode.dyadic_of_qldpc_check_weight",
+   "accepted_with": "2",
+   "refused_with": "1",
+   "message": "omega could not prove the goal",
+   "false_because": "dyadic_of_qldpc_check_weight bounds p <= wX - 2 for checks of weight wX >= 2 (weight-1 checks force trivial I_2 angles in 2*pi*Z)",
+   "text": "theorem pair_m04 {G : Type} (P : PhaseGrp G) {n k1 k2 : Nat} (Q : CSSCode n k1 k2)\n    (hd3 : Q.C1.DualDistGe 3)\n    (hcov : ∀ j : Fin n, ∃ x : BinVec n, Q.C2.InCode x ∧ x j = true ∧ wt x ≤ <?>)\n    {α : Fin n → G} (hpres : Q.Preserves P α) :\n    IsDyadic P (<?> - 2) α :=\n  Q.dyadic_of_qldpc_check_weight P hd3 <?> (by omega) hcov hpres\n"
+  },
+  {
+   "id": "M05",
+   "twin_id": "T05",
+   "suite": "semantic_paired",
+   "what": "Theorem 5b (qrmCode_sharp_exact) parameter threshold 3 <= m: holds at m = 3 (Steane [[7,1,3]]), fails at m = 2",
+   "uses": "CSSDyadicGates.qrmCode_sharp_exact",
+   "accepted_with": "3",
+   "refused_with": "2",
+   "message": "omega could not prove the goal",
+   "false_because": "qrmCode_sharp_exact requires m >= 3 so that 2^m - 1 >= 7 and d_Z(qrmCode m) = 3 with p = m - 2 >= 1",
+   "text": "theorem pair_m05 :\n    (∀ {G : Type} (P : PhaseGrp G) (α : Fin (2 ^ <?> - 1) → G),\n      (qrmCode <?>).Preserves P α → IsDyadic P (<?> - 2) α) ∧\n    (∃ αU : Fin (2 ^ <?> - 1) → QVal,\n      (qrmCode <?>).Preserves qPhaseGrp αU ∧\n      ¬ IsDyadic qPhaseGrp (<?> - 3) αU ∧\n      ¬ (qrmCode <?>).LogicalPhaseDyadic qPhaseGrp (<?> - 3) αU) :=\n  qrmCode_sharp_exact <?> (by omega)\n"
+  },
+  {
+   "id": "M06",
+   "twin_id": "T06",
+   "suite": "semantic_paired",
+   "what": "Theorem 5a (rmCode_sharp_exact) parameter threshold 2 <= m: holds at m = 2 ([[4,2,2]]), fails at m = 1",
+   "uses": "CSSDyadicGates.rmCode_sharp_exact",
+   "accepted_with": "2",
+   "refused_with": "1",
+   "message": "omega could not prove the goal",
+   "false_because": "rmCode_sharp_exact requires m >= 2 so that k1 = m + 1 >= 3 and p = m - 1 >= 1",
+   "text": "theorem pair_m06 :\n    (∀ {G : Type} (P : PhaseGrp G) (α : Fin (2 ^ <?>) → G),\n      (rmCode <?>).Preserves P α →\n      ∃ α' : Fin (2 ^ <?>) → G, (rmCode <?>).SameLogicalAction P α α' ∧ IsDyadic P (<?> - 1) α') ∧\n    (∃ αs : Fin (2 ^ <?>) → QVal,\n      (rmCode <?>).Preserves qPhaseGrp αs ∧\n      ¬ IsDyadic qPhaseGrp (<?> - 2) αs ∧\n      ¬ (rmCode <?>).InLattice (fun i => if i = ⟨0, Nat.pow_pos (by omega)⟩ then ((2 ^ (<?> - 1) : Nat) : Int) else 0) ∧\n      ∃ u, (rmCode <?>).C1.InCode u ∧ ¬ qPhaseGrp.IsIntVal (qPhaseGrp.dotBin αs u)) :=\n  rmCode_sharp_exact <?> (by omega)\n"
+  },
+  {
+   "id": "M07",
+   "twin_id": "T07",
+   "suite": "semantic_paired",
+   "what": "Theorem 6 (toric_stars_pauli_only) lattice size threshold 3 <= L: holds at L = 3 ([[18,2,3]]), fails at L = 2",
+   "uses": "CSSDyadicGates.toric_stars_pauli_only",
+   "accepted_with": "3",
+   "refused_with": "2",
+   "message": "omega could not prove the goal",
+   "false_because": "at L = 2 periodic boundary wraparound forces adjacent vertex stars to intersect on two edges rather than one, breaking overlap-1 isolation",
+   "text": "theorem pair_m07 {G : Type} (P : PhaseGrp G) {k1 k2 : Nat} (Q : CSSCode (2 * (<?> * <?>)) k1 k2)\n    (hstars : ∀ r c : Nat, Q.C2.InCode (toricStar <?> r c))\n    {α : Fin (2 * (<?> * <?>)) → G} (hpres : Q.Preserves P α) :\n    IsDyadic P 0 α :=\n  toric_stars_pauli_only P <?> (by omega) Q hstars hpres\n"
+  },
+  {
+   "id": "M08",
+   "twin_id": "T08",
+   "suite": "semantic_paired",
+   "what": "Theorem 6b (ibmBB_canonical_pauli_only) cyclic dimension 4 <= ell at m = 6: holds at ell = 4, fails at ell = 3",
+   "uses": "CSSDyadicGates.ibmBB_canonical_pauli_only",
+   "accepted_with": "4",
+   "refused_with": "3",
+   "message": "omega could not prove the goal",
+   "false_because": "at ell = 3, x^3 = 1 in F_2[x,y]/(x^ell - 1, y^m - 1), collapsing distinct monomials in A = x^3 + y + y^2 and breaking the overlap-1 witness",
+   "text": "theorem pair_m08 {G : Type} (P : PhaseGrp G) {k1 k2 : Nat} (Q : CSSCode (2 * (<?> * 6)) k1 k2)\n    (hrows : ∀ r c : Nat, Q.C2.InCode (bbRow <?> 6 3 1 2 3 1 2 r c))\n    {α : Fin (2 * (<?> * 6)) → G} (hpres : Q.Preserves P α) :\n    IsDyadic P 0 α :=\n  ibmBB_canonical_pauli_only P <?> 6 (by omega) (by omega) Q hrows hpres\n"
+  },
+  {
+   "id": "M09",
+   "twin_id": "T09",
+   "suite": "semantic_paired",
+   "what": "Theorem 6b (ibmBB_canonical_pauli_only) cyclic dimension 4 <= m at ell = 6: holds at m = 4, fails at m = 3",
+   "uses": "CSSDyadicGates.ibmBB_canonical_pauli_only",
+   "accepted_with": "4",
+   "refused_with": "3",
+   "message": "omega could not prove the goal",
+   "false_because": "at m = 3, y^3 = 1 in F_2[x,y]/(x^ell - 1, y^m - 1), collapsing distinct monomials in B = y^3 + x + x^2 and breaking the overlap-1 witness",
+   "text": "theorem pair_m09 {G : Type} (P : PhaseGrp G) {k1 k2 : Nat} (Q : CSSCode (2 * (6 * <?>)) k1 k2)\n    (hrows : ∀ r c : Nat, Q.C2.InCode (bbRow 6 <?> 3 1 2 3 1 2 r c))\n    {α : Fin (2 * (6 * <?>)) → G} (hpres : Q.Preserves P α) :\n    IsDyadic P 0 α :=\n  ibmBB_canonical_pauli_only P 6 <?> (by omega) (by omega) Q hrows hpres\n"
+  },
+  {
+   "id": "M10",
+   "twin_id": "T10",
+   "suite": "semantic_paired",
+   "what": "Concrete Golay [[23,1,7]] 3-way isolation kernel rfl witness: shift s = 4 isolates qubit 0 (wt = 1), corrupted shift s = 2 fails",
+   "uses": "CSSDyadicGates.golayCode_exact_p1",
+   "accepted_with": "4",
+   "refused_with": "2",
+   "message": "not definitionally equal",
+   "false_because": "with shift s = 2, u0 = C1[2] xor C1[0] intersected with C1[0] and C2[0] does not isolate e_0 (weight != 1)",
+   "text": "theorem pair_m10 :\n    wt (andVec (golayCode.C1.basis ⟨0, by omega⟩)\n      (andVec (xorVec (golayCode.C1.basis ⟨<?>, by omega⟩) (golayCode.C1.basis ⟨0, by omega⟩))\n        (golayCode.C2.basis ⟨0, by omega⟩))) = 1 := rfl\n"
+  },
+  {
+   "id": "M11",
+   "twin_id": "T11",
+   "suite": "semantic_paired",
+   "what": "Concrete IBM [[72,12,6]] BB origin-row overlap-1 kernel rfl witness: shift (0, 1) has overlap weight 1, corrupted shift (0, 3) fails",
+   "uses": "CSSDyadicGates.ibmBB72_pauli_only",
+   "accepted_with": "1",
+   "refused_with": "3",
+   "message": "not definitionally equal",
+   "false_because": "at shift (0, 3) on IBM [[72,12,6]], bbRow(0, 3) intersects bbRow(0, 0) on 0 qubits rather than 1",
+   "text": "theorem pair_m11 :\n    wt (andVec (bbRow 6 6 3 1 2 3 1 2 0 <?>) (bbRow 6 6 3 1 2 3 1 2 0 0)) = 1 := rfl\n"
+  },
+  {
+   "id": "M12",
+   "twin_id": "T12",
+   "suite": "semantic_paired",
+   "what": "Concrete QRM(4) [[15,1,3]] Theorem 3b divisibility kernel rfl witness: C2 basis weight 8 is divisible by 8 (uniform T) and not by 16 (uniform sqrt(T))",
+   "uses": "CSSDyadicGates.qrm15_exact_p2",
+   "accepted_with": "8",
+   "refused_with": "16",
+   "message": "not definitionally equal",
+   "false_because": "every nonzero C2 codeword of QRM(4) [[15,1,3]] has weight 8, so 8 | wt(x) holds (p = 2 uniform T) while 16 | wt(x) fails (p = 3 uniform sqrt(T))",
+   "text": "theorem pair_m12 :\n    wt ((qrmCode 4).C2.basis ⟨0, by omega⟩) % <?> = 0 := rfl\n"
+  },
+  {
+   "id": "S01",
+   "suite": "source_module",
+   "what": "strengthen dyadic_collapse_of_dZ_ge_3 from IsDyadic P (k2 - 2) to IsDyadic P (k2 - 3) in DistanceShortening.lean",
+   "file": "CSSDyadicGates/DistanceShortening.lean",
+   "breaks": "dyadic_collapse_of_dZ_ge_3",
+   "false_because": "qrmCode m has d_Z = 3, k2 = m, and uniform 1/2^(m-1) preserving it with exact exponent p = m - 2 = k2 - 2 > k2 - 3",
+   "old": "    (∃ α' : Fin n → G, Q.SameLogicalAction P α α' ∧ IsDyadic P (k2 - 2) α') ∧",
+   "new": "    (∃ α' : Fin n → G, Q.SameLogicalAction P α α' ∧ IsDyadic P (k2 - 3) α') ∧"
+  },
+  {
+   "id": "S02",
+   "suite": "source_module",
+   "what": "strengthen isDyadic_of_C2_dualDist from (k2 + 1) - d to k2 - d in DistanceShortening.lean",
+   "file": "CSSDyadicGates/DistanceShortening.lean",
+   "breaks": "isDyadic_of_C2_dualDist",
+   "false_because": "at d = 3 on Steane [[7,1,3]] (k2 = 3), (k2 + 1) - 3 = 1 is sharp (uniform S preserves Steane), whereas k2 - 3 = 0 is false",
+   "old": "    IsDyadic P ((k2 + 1) - d) α := by",
+   "new": "    IsDyadic P (k2 - d) α := by"
+  },
+  {
+   "id": "S03",
+   "suite": "source_module",
+   "what": "drop factor 2^r to 2^(r - 1) in andFold_inLattice in IsolationBounds.lean",
+   "file": "CSSDyadicGates/IsolationBounds.lean",
+   "breaks": "andFold_inLattice",
+   "false_because": "each Schur-product intersection step introduces a factor of 2 via (a & y) + (b & y) - ((a xor b) & y) = 2(a & b & y); 2^(r - 1) is false on Steane at r = 2",
+   "old": "      Q.InLattice (fun i => ((2 ^ r : Nat) : Int) * bitInt (andFold r u x i)) := by",
+   "new": "      Q.InLattice (fun i => ((2 ^ (r - 1) : Nat) : Int) * bitInt (andFold r u x i)) := by"
+  },
+  {
+   "id": "S04",
+   "suite": "source_module",
+   "what": "strengthen pauli_only_of_overlap_one from IsDyadic P 0 (pi*Z) to IsIntVal (2*pi*Z) in IsolationBounds.lean",
+   "file": "CSSDyadicGates/IsolationBounds.lean",
+   "breaks": "pauli_only_of_overlap_one",
+   "false_because": "overlap-1 yields 2*e_j in Lambda (Pauli Z, alpha_j in (1/2)Z), NOT e_j in Lambda (trivial I_2, alpha_j in Z)",
+   "old": "    {α : Fin n → G} (hpres : Q.Preserves P α) :\n    IsDyadic P 0 α := by",
+   "new": "    {α : Fin n → G} (hpres : Q.Preserves P α) :\n    (∀ j : Fin n, P.IsIntVal (α j)) := by"
+  },
+  {
+   "id": "S05",
+   "suite": "source_module",
+   "what": "shift 2^m to 2^(m + 1) on the RHS of exact_dyadic_lattice_duality in DistanceShortening.lean",
+   "file": "CSSDyadicGates/DistanceShortening.lean",
+   "breaks": "exact_dyadic_lattice_duality",
+   "false_because": "2^(m+1)*alpha_j in Z does not force 2^m*e_j in Lambda (for example 4*alpha_j in Z holds on Steane while 2*e_j is not in Lambda)",
+   "old": "      qPhaseGrp.IsIntVal (qPhaseGrp.smulNat (2 ^ m) (α j)) := by",
+   "new": "      qPhaseGrp.IsIntVal (qPhaseGrp.smulNat (2 ^ (m + 1)) (α j)) := by"
+  },
+  {
+   "id": "S06",
+   "suite": "source_module",
+   "what": "strengthen intersection divisibility 2^p | wt(u & x) to 2^(p + 1) | wt(u & x) in exact_uniform_rotation_divisibility in DistanceShortening.lean",
+   "file": "CSSDyadicGates/DistanceShortening.lean",
+   "breaks": "exact_uniform_rotation_divisibility",
+   "false_because": "on Steane [[7,1,3]] at p = 1, uniform S (1/4) preserves the code yet wt(u & x) = 2 is divisible by 2^1 = 2 and not by 2^2 = 4",
+   "old": "    (∀ u, Q.C1.InCode u → ∀ x, Q.C2.InCode x → 2 ^ p ∣ wt (andVec u x)) := by",
+   "new": "    (∀ u, Q.C1.InCode u → ∀ x, Q.C2.InCode x → 2 ^ (p + 1) ∣ wt (andVec u x)) := by"
+  },
+  {
+   "id": "S07",
+   "suite": "source_module",
+   "what": "strengthen qrmCode_sharp_exact upper bound from IsDyadic P (m - 2) to IsDyadic P (m - 3) in SharpnessFamilies.lean",
+   "file": "CSSDyadicGates/SharpnessFamilies.lean",
+   "breaks": "qrmCode_sharp_exact",
+   "false_because": "the second conjunct of qrmCode_sharp_exact exhibits αU preserving qrmCode m with ¬ IsDyadic qPhaseGrp (m - 3) αU",
+   "old": "      (qrmCode m).Preserves P α → IsDyadic P (m - 2) α) ∧",
+   "new": "      (qrmCode m).Preserves P α → IsDyadic P (m - 3) α) ∧"
+  },
+  {
+   "id": "S08",
+   "suite": "source_module",
+   "what": "strengthen golayCode_exact_p1 upper bound from IsDyadic P 1 to IsDyadic P 0 in QECBenchmarks.lean",
+   "file": "CSSDyadicGates/QECBenchmarks.lean",
+   "breaks": "golayCode_exact_p1",
+   "false_because": "uniform transversal S (alpha = 1/4) preserves golayCode [[23,1,7]] and violates IsDyadic qPhaseGrp 0",
+   "old": "      golayCode.Preserves P α → IsDyadic P 1 α) ∧",
+   "new": "      golayCode.Preserves P α → IsDyadic P 0 α) ∧"
+  }
+ ]
+}

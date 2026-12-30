@@ -1,0 +1,120 @@
+cff-version: 1.2.0
+message: "Please cite the paper and proof package using the version DOI below."
+type: software
+title: "Distance-Shortening Collapse, Local Isolation Bounds, and Pauli-Only No-Go Theorems for Transversal Diagonal Gates on CSS and qLDPC Codes in Pure-Init Lean 4"
+version: 1.0.0
+date-released: "2026-12-30"
+doi: "10.5281/zenodo.25774545"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25774544"
+    description: "Concept DOI for all versions"
+license: Apache-2.0
+repository-code: "https://github.com/Keven-Crick/css-qldpc-transversal-diagonal-gates-lean4"
+authors:
+  - family-names: Crick
+    given-names: Keven
+    email: kevencrick@icloud.com
+    orcid: https://orcid.org/0009-0005-1705-5205
+    affiliation: Independent Researcher
+references:
+- type: unpublished
+  title: Physical Z-Rotations Suffice to Transversally Realize Logical Diagonal Gates in CSS Codes
+  authors:
+  - family-names: Reddy
+    given-names: K. Sai Mineesh
+  - family-names: Kashyap
+    given-names: Navin
+  year: 2026
+  url: https://arxiv.org/abs/2612.42545v1
+- type: unpublished
+  title: Transversal gates for quantum CSS codes
+  authors:
+  - family-names: Camps-Moreno
+    given-names: Eduardo
+  - family-names: López
+    given-names: Hiram H.
+  - family-names: Matthews
+    given-names: Gretchen L.
+  - family-names: Rengaswamy
+    given-names: Narayanan
+  - family-names: San-José
+    given-names: Rodrigo
+  year: 2026
+  url: https://arxiv.org/abs/2601.21514v2
+- type: unpublished
+  title: Structure theorem and angle bound for transversal gates of quantum codes
+  authors:
+  - family-names: Ehara
+    given-names: Koki
+  - family-names: Haruna
+    given-names: Junichi
+  year: 2026
+  url: https://arxiv.org/abs/2612.16341v1
+- type: unpublished
+  title: Self-dual bivariate bicycle codes with transversal Clifford gates
+  authors:
+  - family-names: Liang
+    given-names: Zijian
+  - family-names: Chen
+    given-names: Yu-An
+  year: 2026
+  url: https://arxiv.org/abs/2510.05211v2
+- type: article
+  title: High-threshold and low-overhead fault-tolerant quantum memory
+  authors:
+  - family-names: Bravyi
+    given-names: Sergey
+  - family-names: Cross
+    given-names: Andrew W.
+  - family-names: Gambetta
+    given-names: Jay M.
+  - family-names: Maslov
+    given-names: Dmitri
+  - family-names: Rall
+    given-names: Patrick
+  - family-names: Yoder
+    given-names: Theodore J.
+  year: 2024
+  journal: Nature
+  doi: 10.1038/s41586-024-07107-7
+- type: article
+  title: On Optimality of CSS Codes for Transversal T
+  authors:
+  - family-names: Rengaswamy
+    given-names: Narayanan
+  - family-names: Calderbank
+    given-names: Robert
+  - family-names: Newman
+    given-names: Michael
+  - family-names: Pfister
+    given-names: Henry D.
+  year: 2020
+  journal: IEEE Journal on Selected Areas in Information Theory
+  doi: 10.1109/JSAIT.2020.3012914
+- type: article
+  title: Restrictions on Transversal Encoded Quantum Gate Sets
+  authors:
+  - family-names: Eastin
+    given-names: Bryan
+  - family-names: Knill
+    given-names: Emanuel
+  year: 2009
+  journal: Physical Review Letters
+  doi: 10.1103/PhysRevLett.102.110502
+- type: software
+  title: Check-Weight Thresholds for Transversal Diagonal Gates in CSS Codes
+  authors:
+  - family-names: Aikio
+    given-names: Antton
+  year: 2026
+  url: https://github.com/nj-aikio/css-check-weight-thresholds
+- type: article
+  title: Homological Origin of the Transversal Implementability of Logical Diagonal Gates in Quantum CSS Codes
+  authors:
+  - family-names: Haruna
+    given-names: Junichi
+  year: 2026
+  journal: Progress of Theoretical and Experimental Physics
+  doi: 10.1093/ptep/ptag133
+  url: https://arxiv.org/abs/2602.14499v3

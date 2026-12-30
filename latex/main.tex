@@ -1,0 +1,1195 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1in,letterpaper,headheight=15pt,headsep=14pt,footskip=29pt]{geometry}
+\usepackage{microtype,booktabs,array,tabularx,ragged2e,enumitem,needspace}
+\usepackage{xcolor,graphicx,tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds,patterns}
+\usepackage{fancyhdr,xurl}
+
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[font=small,labelfont={bf,color=ink},labelsep=period]{caption}
+\DisableLigatures{encoding = *, family = tt*}
+\renewcommand{\topfraction}{.85}
+\renewcommand{\bottomfraction}{.8}
+\renewcommand{\textfraction}{.12}
+\renewcommand{\floatpagefraction}{.77}
+\setlength{\emergencystretch}{1.5em}
+\definecolor{ink}{HTML}{123C54}
+\definecolor{accent}{HTML}{00685F}
+\usepackage[colorlinks=true,citecolor=accent,linkcolor=ink,urlcolor=accent,
+  pdftitle={Distance-Shortening Collapse, Local Isolation Bounds, and Pauli-Only No-Go Theorems for Transversal Diagonal Gates on CSS and qLDPC Codes in Pure-Init Lean 4},
+  pdfauthor={Keven Crick},pdfsubject={Quantum error correction and formal verification},
+  pdfkeywords={CSS codes, qLDPC, divisibility, transversal gates, Lean 4}]{hyperref}
+\urlstyle{same}
+\providecommand{\doi}[1]{}
+\renewcommand{\doi}[1]{doi:\,\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Transversal diagonal gates in CSS codes}
+\fancyhead[R]{\small\sffamily Keven Crick}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\raggedbottom
+\clubpenalty=7000 \widowpenalty=7000 \displaywidowpenalty=7000
+\setlist{leftmargin=*,itemsep=3pt,topsep=4pt}
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+\newcolumntype{P}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\newcommand{\id}[1]{{\small\normalfont\ttfamily\detokenize{#1}}}
+\newcommand{\keyid}[1]{{\normalfont\ttfamily\detokenize{#1}}}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\pres}{\operatorname{Pres}}
+\newcommand{\phys}{\operatorname{Phys}}
+\newcommand{\logp}{\operatorname{Log}}
+\newcommand{\code}[1]{[\![#1]\!]}
+\newcommand{\stmtHead}[2]{\par\Needspace{5\baselineskip}\medskip\noindent
+  {\bfseries\color{ink}Theorem #1\enspace(#2).}\enspace\ignorespaces}
+\newcommand{\lemhead}[1]{\par\Needspace{4\baselineskip}\medskip\noindent
+  {\bfseries Lemma (#1).}\enspace\ignorespaces}
+\newcommand{\signpost}[1]{\par\smallskip\noindent{\bfseries\color{accent}#1.}\enspace}
+\newcommand{\repourl}{\url{https://github.com/Keven-Crick/css-qldpc-transversal-diagonal-gates-lean4}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\sffamily\small\color{accent}QUANTUM ERROR CORRECTION \enspace/\enspace FORMAL VERIFICATION}\par\bigskip
+{\fontsize{17}{21}\selectfont\bfseries\color{ink}Distance-Shortening Collapse, Local Isolation Bounds,\\
+and Pauli-Only No-Go Theorems for Transversal\\
+Diagonal Gates on CSS and qLDPC Codes\\
+in Pure-Init Lean 4\par}\bigskip
+{\large Keven Crick}\\[2pt]
+Independent Researcher\\
+\href{mailto:kevencrick@icloud.com}{kevencrick@icloud.com}\enspace$\cdot$\enspace
+\href{https://orcid.org/0009-0005-1705-5205}{ORCID 0009-0005-1705-5205}\\[3pt]
+Version 1.0.0 \enspace$\cdot$\enspace 30 December 2026 \enspace$\cdot$\enspace Apache-2.0\\[4pt]
+{\small Version DOI: \href{https://doi.org/10.5281/zenodo.25774545}{10.5281/zenodo.25774545}\quad Concept DOI: \href{https://doi.org/10.5281/zenodo.25774544}{10.5281/zenodo.25774544}}
+\end{center}
+\begin{abstract}
+How fine an angle grid is needed for a product of single-qubit $Z$ rotations that preserves a binary CSS code? Write $C_2\subseteq C_1$ for its nested codes, $k_i=\dim C_i$, and measure angles in multiples of $\pi/2^p$. Shortening $C_2$ before Walsh inversion gives $p\le k_2-d+1$ for the physical vector itself when $d(C_2^\perp)\ge d\ge3$ and $k_2\ge d-1$. With only $d_Z\ge3$ and $k_2\ge2$, the bound $p\le k_2-2$ holds for an equivalent representative and for the original logical phases, but need not hold on the original qubits. Punctured quantum Reed--Muller codes attain both bounds at $d=3$ for every $m\ge3$. A second argument isolates one qubit inside an $X$ check. It gives $p\le w_X-2$ for a cover of weight at most $w_X\ge2$ with distinct nonzero $C_1$ columns. Singleton intersections force Pauli rotations on every square toric code of side at least three and on five bivariate bicycle codes. A cyclic certificate gives the exact exponent one for the binary quantum Golay code. We formalize the additive preservation problem in Lean 4, separating its universal upper bounds from rational witnesses and external code-parameter checks.
+\end{abstract}
+\noindent{\small\textbf{Keywords:} fault tolerance; quantum low-density parity-check codes; Schur products; integer lattices; proof~assistants.}\par
+
+\section{Which angles are forced?}
+For the seven-qubit Steane code, a physical quarter turn can implement a logical quarter turn of the opposite sign. A finer eighth turn applied uniformly does not preserve the code. This last check alone tells us nothing about carefully chosen \emph{nonuniform} eighth turns. To exclude those as well, one must constrain the angles individually, or determine what can replace them without changing the induced operation.
+
+Reddy and Kashyap~\cite{ReddyKashyap2026PhysicalZ} show why this problem matters beyond a particular gate ansatz: physical $Z$ rotations suffice to realize the transversally attainable single-block logical diagonal gates in their CSS setting. Their Theorem~3 gives a grid with $p=k_1-2$ for an equivalent representative when $d_Z\ge2$ and $k_1\ge2$, directly for the given vector if also $d(C_1^\perp)\ge3$. Their Remark~2 already gives $p\le k_2-1$ for the logical phases. Section~VIII asks how code structure can tighten the exponent, pointing to the gap between $2$ and $1$ on Steane.
+
+Two different features of a code close this gap. The first is how many coordinates one can make zero in $C_2$ while still distinguishing a chosen coordinate from all the others. Each such restriction halves the size of a character sum. The second is how many intersections one needs to extract a single coordinate from the support of a check. Here each intersection costs a factor of two. Both arguments produce the same kind of object: an integer combination of phase constraints equal to a power of two times a coordinate vector. The smaller the power, the stronger the conclusion.
+
+The two arguments answer different design questions. If the code encodes $k=k_1-k_2$ qubits with $d_Z\ge3$ and $k_2\ge2$, we remove $k$ from the earlier exponent $k_1-2$ for representatives, and save one bit on the earlier logical bound. If the block has sparse local checks, the best certificate may use neither dimension. For the $\code{144,12,12}$ bicycle code, for instance, two translated rows suffice on each qubit. The conclusion concerns \emph{all} preserving real angles, without a promised denominator.
+
+\subsection{Attribution and scope of the contributions}
+Table~\ref{tab:credit} classifies mathematical contributions separately from proof checking. The comparison covers public preprints, journal records, archives and repositories. It is non-exhaustive as of \textbf{2026-12-30 UTC}. ``Original Discovery'' identifies the specific statements for which we found no matching result among the works surveyed. It is not a global priority claim, nor a claim to the underlying codes, the gates they implement, or the general theory of lattice duality.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Contribution by statement. The same proof library contains new bounds and formalizations of known results.}\label{tab:credit}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}p{.31\linewidth}Y@{}}\toprule
+Result & Classification & Content and relation to earlier work\\\midrule
+1a & Rediscovery + Extension + Formalization & Iterated Schur products~\cite[Thm.~III.2]{CampsMorenoLopezMatthewsRengaswamySanJose2026} in the integer constraint lattice.\\
+1b & Original Discovery + Formalization & Isolation by support rank or weight; compare the different thresholds of Aikio~\cite{Aikio2026CSSCheckWeightThresholds}.\\
+2a, 2b & Original Discovery + Formalization & Shortening and the $d_Z\ge3$ bound, improving distinct conclusions of~\cite{ReddyKashyap2026PhysicalZ}.\\
+3a & Independent Formalization + CSS Specialization & Rational separation and the coordinate criterion; compare~\cite[Thm.~1, Lemmas S2--S3]{EharaHaruna2026StructureAngle}.\\
+3b & Formalization & Uniform divisibility~\cite[Cor.~III.5]{CampsMorenoLopezMatthewsRengaswamySanJose2026}.\\
+4 & Original Discovery + Formalization & Singleton and doubleton intersection tests.\\
+5a & Formalization & Distance-two bound and signed Reed--Muller witness; see~\cite{ReddyKashyap2026PhysicalZ,CampsMorenoLopezMatthewsRengaswamySanJose2026}.\\
+5b & Original Discovery + Formalization & Sharpness for all punctured parameters $m\ge3$, physically and logically.\\
+6 & Original Discovery + Formalization & Toric stars, bicycle translates and the exact binary Golay exponent.\\
+Checks & Independent Verification & Two architectures before comment edits; export comparison and Rust checking on \id{x86_64}.\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{The additive model}
+\subsection{Cosets, stabilizers and phase differences}
+Let $C_2\subseteq C_1\subseteq\F^n$ be binary linear codes. A binary vector is also a $0,1$ column over the integers when used in an integer sum. Write $u\oplus v$ for binary addition, $u\star v$ for coordinatewise multiplication, and $\wt(u)=|\supp u|$. Use $\langle u,v\rangle_2$ for the binary dot product and a centered dot for an ordinary integer-linear pairing. The check spaces of the Calderbank--Shor--Steane (CSS) code~\cite{CalderbankShor1996,Steane1996} $Q$ are $C_2$ for $X$ and $C_1^\perp$ for $Z$. Explicitly, $X(x)$ permutes $|u\rangle$ to $|u\oplus x\rangle$ and $Z(z)$ multiplies it by $(-1)^{\langle z,u\rangle_2}$.
+
+The $Z$ checks restrict support to $C_1$; the $X$ checks force amplitudes to be constant on $C_2$ cosets. Thus an orthonormal basis of the simultaneous $+1$ space is
+\begin{equation}\label{eq:basis}
+ |[u]\rangle=|C_2|^{-1/2}\sum_{x\in C_2}|u\oplus x\rangle,
+ \qquad [u]\in C_1/C_2.
+\end{equation}
+It has $2^{k_1-k_2}$ elements. A $Z$ error commutes with the $X$ checks exactly on $C_2^\perp$ and is trivial there on the code precisely for $z\in C_1^\perp$. The distances are therefore
+\begin{equation}\label{eq:dz}
+ d_Z=\min_{z\in C_2^\perp\setminus C_1^\perp}\wt z,
+ \qquad d_X=\min_{u\in C_1\setminus C_2}\wt u .
+\end{equation}
+Empty minima are $+\infty$; $d(C)$ means the minimum nonzero weight in $C$. A single low-weight stabilizer can make $d(C_2^\perp)$ small without reducing $d_Z$.
+
+For $\alpha\in\R^n$, use the global-phase convention
+\[
+ U(\alpha)=\bigotimes_{j=1}^{n}\operatorname{diag}(1,e^{2\pi i\alpha_j}),
+ \qquad \theta_j=2\pi\alpha_j.
+\]
+Each coset in~\eqref{eq:basis} supports just one code line, and diagonal gates do not mix supports. Hence preservation is equivalent to
+\begin{equation}\label{eq:pres}
+ \pres_Q(\alpha):\quad \alpha\cdot(u\oplus x)-\alpha\cdot u\in\Z
+ \quad(u\in C_1,\ x\in C_2).
+\end{equation}
+This is Reddy--Kashyap~\cite[Lemma~15, eq.~(7)]{ReddyKashyap2026PhysicalZ}. On $|[u]\rangle$ the phase in turns is $\alpha\cdot u\bmod\Z$. Our formal development starts at~\eqref{eq:pres}, not at a matrix representation of the unitary group. In particular it does not reprove the reduction to physical $Z$ rotations in~\cite{ReddyKashyap2026PhysicalZ}.
+
+\subsection{Three meanings of an exponent}
+For $p\in\Z_{\ge0}$ define
+\begin{align}
+ \phys_p(\alpha)&:\quad 2^{p+1}\alpha_j\in\Z\quad\text{for every }j,\label{eq:phys}\\
+ \logp_p(\alpha)&:\quad 2^{p+1}(\alpha\cdot u)\in\Z\quad\text{for every }u\in C_1.\label{eq:log}
+\end{align}
+Call $\alpha'$ an \emph{exact representative} of $\alpha$ if $\alpha'\cdot u=\alpha\cdot u$ for all $u\in C_1$, before reduction modulo $\Z$. This is stronger than equality of the unitaries on the code and transfers~\eqref{eq:pres} in either direction. We will use the implications
+\begin{equation}\label{eq:arrows}
+ \phys_p(\alpha)\ \Longrightarrow\
+ \exists\text{ exact representative }\alpha':\phys_p(\alpha')\ \Longrightarrow\
+ \logp_p(\alpha).
+\end{equation}
+Indeed take $\alpha'=\alpha$ for the left arrow and add coordinate constraints for the right. All three properties persist as $p$ increases. A code bound means that the corresponding property holds for every preserving vector. An exact exponent is the least nonnegative such bound, with the property specified. It need not be finite.
+
+A physical exponent $0$ allows only $I,Z$ on each qubit, and exponent $1$ allows powers of $S=\operatorname{diag}(1,i)$. These induce logical Paulis and Cliffords, respectively, when preserving. To see the latter assertion, each power of $S$ conjugates $X$ to a Pauli and fixes $Z$. A preserving Clifford permutes the stabilizer (the Paulis fixing the code pointwise), so it acts on its Pauli normalizer modulo the stabilizer, the logical Pauli group. In contrast, a small \emph{logical phase} denominator alone does not imply such a hierarchy bound: a many-qubit controlled sign has only phases $\pm1$.
+
+\subsection{What the definitions in Lean require}
+The structure \id{PhaseGrp} on $G$ supplies an additive abelian group and an injective homomorphism $\Z\hookrightarrow G$. Membership in $\Z$ means membership in this image. It does \emph{not} require $G$ to be torsion-free; even $\Z\oplus\Z/3\Z$ with embedding into the first summand qualifies. The upper-bound arguments only add, subtract and multiply by integers. No division in $G$ is needed. We use $G=\R$ for physics. The quotient \id{QVal} with \id{qPhaseGrp} implements $\Q$ for explicit witnesses; \id{qMk_isIntVal_iff} reduces integrality to integer divisibility. Embedding these witnesses into $\R$ preserves both the equalities and failures of integrality.
+
+A \id{BinCode} with parameter $k_i$ stores a spanning list of that length, not a proof of independence. The formal bounds hold with those list sizes; choosing bases gives the dimension statements here. The predicates \id{DualDistGe} and \id{DZGe} distinguish a classical dual-distance bound from~\eqref{eq:dz}. The nested structure \id{CSSCode} uses \id{Preserves}, \id{SameLogicalAction}, \id{IsDyadic} and \id{LogicalPhaseDyadic} for~\eqref{eq:pres}, exact equality of dot products, and~\eqref{eq:phys}--\eqref{eq:log}, respectively.
+
+\subsection{A common certificate}
+Define the lattice of integer phase differences, not assumed full rank, by
+\begin{equation}\label{eq:lat}
+ \Lambda=\spn_{\Z}\{(u\oplus x)-u:u\in C_1,\ x\in C_2\}\subseteq\Z^n.
+\end{equation}
+A vector satisfies~\eqref{eq:pres} exactly when it pairs integrally with $\Lambda$: this holds on the generators and is preserved by integer linear combinations. In particular $2^r e_j\in\Lambda$ implies $2^r\alpha_j\in\Z$. For $r\ge1$ the corresponding exponent is $r-1$, not $r$. At $r=0$ the coordinate already gives the identity rotation. The bit identity
+\begin{equation}\label{eq:xor}
+ (u\oplus x)-u=x-2(u\star x)
+\end{equation}
+shows that $\Lambda$ is also generated by $x$ and $2(u\star x)$: put $u=0$ to obtain $x$, then subtract. We will use the two types of generator separately.
+
+Figure~\ref{fig:dyadic-collapse-and-benchmarks} compares the two methods. ``Table~1 IBM'' refers to the table of Bravyi et al.~\cite{BravyiCrossGambettaMaslovRallYoder2024}, not to our contribution table. In the figures, 4a and 4b denote parts (i) and (ii) of Theorem~4.
+
+% Requires in preamble: \usepackage{tikz,amsmath,amssymb}, \usetikzlibrary{arrows.meta}
+\begin{figure}[htbp]
+\centering
+\definecolor{okOrange}{HTML}{E69F00}\definecolor{okSky}{HTML}{56B4E9}\definecolor{okGreen}{HTML}{009E73}\definecolor{okYellow}{HTML}{F0E442}\definecolor{okBlue}{HTML}{0072B2}\definecolor{okRed}{HTML}{D55E00}\definecolor{okPurple}{HTML}{CC79A7}%
+\begin{tikzpicture}[
+  line join=round,
+  font=\sffamily\fontsize{6.8}{8.2}\selectfont,
+  sm/.style={inner sep=0pt, font=\sffamily\fontsize{6.0}{7.2}\selectfont},
+  ti/.style={inner sep=0pt, font=\sffamily\fontsize{5.2}{6.3}\selectfont},
+  pl/.style={inner sep=0pt, anchor=base west, font=\sffamily\fontsize{7.1}{8.5}\selectfont},
+  arr/.style={-{Stealth[length=3.4pt,width=2.3pt]}}
+]
+
+% =========================================================================
+% Panel (a): Sharpness curves p vs parameter m for d_Z=2, d_Z=3, and qLDPC (0.00 .. 7.75)
+% =========================================================================
+\node[pl] at (0,6.96) {\textbf{(a)}~Exact physical exponents for RM and punctured QRM};
+\draw[black!22, rounded corners=2pt, line width=0.4pt] (0.0, 0.0) rectangle (7.75, 6.72);
+
+% Origin at (0.86, 0.82); x = 1.04*(m - 2) for m=2..8 -> 0..6.24; y = 0.66*p for p=0..8 -> 0..5.28
+\begin{scope}[shift={(0.86, 0.82)}]
+  % Light grid
+  \foreach \pv in {0, 1, 2, 3, 4, 5, 6, 7, 8} {
+    \draw[black!10, line width=0.35pt] (0, 0.66*\pv) -- (6.24, 0.66*\pv);
+  }
+  \foreach \mv in {2, 3, 4, 5, 6, 7, 8} {
+    \draw[black!10, line width=0.35pt] (1.04*\mv - 2.08, 0) -- (1.04*\mv - 2.08, 5.28);
+  }
+
+  % Gap between the two plotted families at common m, not an exclusion region.
+  \fill[okSky!18]
+    (1.04, 0.66*1) -- (6.24, 0.66*6) -- (6.24, 0.66*7) -- (1.04, 0.66*2) -- cycle;
+
+  % Axes
+  \draw[black!75, line width=0.55pt] (0, 0) -- (6.46, 0);
+  \draw[black!75, line width=0.55pt] (0, 0) -- (0, 5.44);
+
+  % Ticks & labels
+  \foreach \mv in {2, 3, 4, 5, 6, 7, 8} {
+    \draw[black!70, line width=0.45pt] (1.04*\mv - 2.08, 0) -- (1.04*\mv - 2.08, -0.09);
+    \node[ti, anchor=north] at (1.04*\mv - 2.08, -0.14) {$m{=}\mv$};
+  }
+  \foreach \pv in {0, 1, 2, 3, 4, 5, 6, 7, 8} {
+    \draw[black!70, line width=0.45pt] (0, 0.66*\pv) -- (-0.09, 0.66*\pv);
+    \node[ti, anchor=east] at (-0.14, 0.66*\pv) {$\pv$};
+  }
+  \node[sm] at (3.12, -0.52) {Family parameter $m$ (RM / QRM)};
+  \node[sm, rotate=90] at (-0.56, 2.64) {Dyadic exponent $p$ ($\theta \in \frac{\pi}{2^p}\mathbb{Z}$)};
+
+  % 1. d_Z = 2 sharp curve: rmCode(m) [[2^m, m, 2]], p = k_1 - 2 = m - 1
+  \draw[okOrange!90!black, line width=1.10pt, densely dashed]
+    (0.00, 0.66*1) -- (6.24, 0.66*7);
+  \foreach \mv/\pv in {2/1, 3/2, 4/3, 5/4, 6/5, 7/6, 8/7} {
+    \draw[okOrange!90!black, fill=white, line width=0.70pt] (1.04*\mv - 2.08, 0.66*\pv) circle (1.8pt);
+  }
+
+  % 2. d_Z = 3 sharp curve: qrmCode(m) [[2^m-1, 1, 3]], p = k_2 - 2 = m - 2
+  \draw[okBlue!90!black, line width=1.20pt]
+    (1.04, 0.66*1) -- (6.24, 0.66*6);
+  \foreach \mv/\pv in {3/1, 4/2, 5/3, 6/4, 7/5, 8/6} {
+    \fill[okBlue!90!black] (1.04*\mv - 2.08, 0.66*\pv) circle (1.9pt);
+  }
+
+  % 3. Overlap-1 Pauli-only floor: p = 0 (2D Toric L>=3 & all 5 IBM BB codes)
+  \draw[okGreen!80!black, line width=1.25pt] (1.04, 0.0) -- (6.24, 0.0);
+
+
+  % Clean non-overlapping callouts
+  \node[ti, text=okOrange!85!black, anchor=west, align=left] at (0.08, 0.66*2.25) {\texttt{[[4,2,2]]}\\$CZ$};
+  \draw[arr, okOrange!85!black, line width=0.45pt] (0.20, 0.66*1.82) -- (0.03, 0.66*1.16);
+
+  \node[ti, text=okOrange!85!black, anchor=east] at (1.84, 0.66*3.38) {\texttt{[[8,3,2]]} $CCZ$};
+  \draw[arr, okOrange!85!black, line width=0.45pt] (1.82, 0.66*3.22) -- (1.14, 0.66*2.16);
+
+  \node[ti, text=okBlue!90!black, anchor=west] at (1.30, 0.66*1.04) {Steane $S^\dagger$};
+  \node[ti, text=okBlue!90!black, anchor=west] at (2.34, 0.66*1.92) {QRM(4) $T^\dagger$};
+  \node[ti, text=okBlue!90!black, anchor=west] at (3.38, 0.66*2.92) {QRM(5) $\sqrt{T}^\dagger$};
+
+  % Compare the two families, without pointing to a marker.
+  \draw[{Stealth[length=2pt,width=1.8pt]}-{Stealth[length=2pt,width=1.8pt]},okRed!85!black,line width=.5pt] (5.20,0.66*5.80) -- (5.20,0.66*5.20);
+  \node[ti,text=okRed!85!black,anchor=center] at (5.005,0.66*5.50) {$1$};
+
+  \node[ti,anchor=east,align=right,text=ink] at (6.30,0.66*1.85) {\textbf{Thm 2b:} $d_Z{\ge}3,\ k_2{\ge}2$\\Exact $\alpha'$ and logical phases\\$p\le k_2{-}2$};
+
+  % Pauli-only floor label cleanly placed in open space above green line
+  \node[ti,text=okGreen!80!black,anchor=south east] at (6.22,.16) {Comparison: toric $L\ge3$ and five IBM BB codes};
+
+  % Physical family exponents
+  \draw[draw=black!25,fill=white,rounded corners=1.5pt,line width=.35pt] (0.13,3.60) rectangle (4.15,5.48);
+  \draw[okOrange!90!black,densely dashed,line width=1pt] (.25,5.20) -- (.55,5.20);
+  \node[ti,anchor=west] at (.64,5.20) {RM: $p{=}m{-}1$ (RK direct; 5a)};
+  \draw[okBlue!90!black,line width=1.1pt] (.25,4.75) -- (.55,4.75);
+  \node[ti,anchor=west] at (.64,4.75) {QRM: $p{=}m{-}2$ (2a, $d(C_2^\perp){=}3$; 5b)};
+  \fill[okSky!25] (.25,4.18) rectangle (.55,4.40);
+  \node[ti,anchor=west] at (.64,4.29) {Plotted-family gap: $m{-}1$ vs.\ $m{-}2$};
+  \draw[okGreen!80!black,line width=1.1pt] (.25,3.86) -- (.55,3.86);
+  \node[ti,anchor=west] at (.64,3.86) {All $r_j\le1$: $p{=}0$ (4a, 6)};
+\end{scope}
+
+% =========================================================================
+% Panel (b): Benchmark collapse p_RK -> p_short -> p_EXACT (7.98 .. 15.96)
+% =========================================================================
+\node[pl] at (7.98, 6.96) {\textbf{(b)}~Physical bounds and exact exponents on benchmark codes};
+\draw[black!22, rounded corners=2pt, line width=0.4pt] (7.98, 0.0) rectangle (15.96, 6.72);
+
+\node[sm,anchor=west] at (8.18,6.40) {Bar length: $\log_2(1+p)$; a green tick marks exact zero.};
+
+% Label anchor x=10.18, bar start x=10.30, scale = 0.42 cm per log2(1+p) -> max bar (148) = 3.03 cm (ends at 13.33, leaving 2.50 cm for text inside 15.96!)
+\foreach \lbl/\prk/\wtrk/\psh/\wtsh/\pex/\wtex/\ycm in {
+  {Steane $[[7,1,3]]$}/2/0.67/1/0.42/1/0.42/5.96,
+  {QRM(4) $[[15,1,3]]$}/3/0.84/2/0.67/2/0.67/5.50,
+  {RM(2,4) $[[16,6,4]]$}/9/1.40/2/0.67/1/0.42/5.04,
+  {Hamming $[[15,7,3]]$}/9/1.40/2/0.67/1/0.42/4.58,
+  {Golay $[[23,1,7]]$}/10/1.45/5/1.09/1/0.42/4.12,
+  {Toric $[[18,2,3]]$}/8/1.33/{--}/0.00/0/0.07/3.66,
+  {IBM $[[72,12,6]]$}/40/2.25/{--}/0.00/0/0.07/3.20,
+  {IBM $[[90,8,10]]$}/47/2.35/{--}/0.00/0/0.07/2.74,
+  {IBM $[[108,8,10]]$}/56/2.45/{--}/0.00/0/0.07/2.28,
+  {IBM $[[144,12,12]]$}/76/2.63/{--}/0.00/0/0.07/1.82,
+  {IBM $[[288,12,18]]$}/148/3.03/{--}/0.00/0/0.07/1.36
+} {
+  \node[ti, anchor=east, text=black!85] at (10.44, \ycm) {\lbl};
+  \fill[okOrange!26] (10.56, \ycm - 0.13) rectangle (10.56 + \wtrk, \ycm + 0.13);
+  \draw[okOrange!80!black, line width=0.40pt] (10.56, \ycm - 0.13) rectangle (10.56 + \wtrk, \ycm + 0.13);
+  \ifdim \wtsh pt > 0.01pt
+    \fill[okSky!45] (10.56, \ycm - 0.13) rectangle (10.56 + \wtsh, \ycm + 0.13);
+    \draw[okBlue!75!black, line width=0.40pt] (10.56, \ycm - 0.13) rectangle (10.56 + \wtsh, \ycm + 0.13);
+  \fi
+  \ifnum \pex > 0
+    \fill[okBlue!85!black] (10.56, \ycm - 0.13) rectangle (10.56 + \wtex, \ycm + 0.13);
+  \else
+    \fill[okGreen!85!black] (10.56, \ycm - 0.14) rectangle (10.56 + \wtex, \ycm + 0.14);
+  \fi
+  \ifnum \pex > 0
+    \node[ti, anchor=west, text=black!88] at (10.66 + \wtrk, \ycm) {$p_{\mathrm{RK}}{=}\prk \to p_{\mathrm{short}}{=}\psh \to \mathbf{p{=}\pex}$};
+  \else
+    \node[ti, anchor=west, text=okGreen!80!black] at (10.66 + \wtrk, \ycm) {$p_{\mathrm{RK}}{=}\prk \to \mathbf{p{=}0}$};
+  \fi
+}
+
+% Compact bottom legend + 2-line wrapped contrast note strictly inside (8.18 .. 15.76)
+\fill[okBlue!6] (8.18, 0.18) rectangle (15.76, 1.08);
+\draw[okBlue!45, rounded corners=1.5pt, line width=0.40pt] (8.18, 0.18) rectangle (15.76, 1.08);
+\fill[okOrange!26] (8.32, 0.78) rectangle (8.58, 0.96);
+\draw[okOrange!80!black, line width=0.35pt] (8.32, 0.78) rectangle (8.58, 0.96);
+\node[ti, anchor=west] at (8.64, 0.87) {$p_{\mathrm{RK}} = k_1{-}2$};
+\fill[okSky!45] (10.32, 0.78) rectangle (10.58, 0.96);
+\draw[okBlue!75!black, line width=0.35pt] (10.32, 0.78) rectangle (10.58, 0.96);
+\node[ti, anchor=west] at (10.64, 0.87) {$p_{\mathrm{short}} = k_2{-}d{+}1$};
+\fill[okBlue!85!black] (12.78, 0.78) rectangle (13.04, 0.96);
+\node[ti, anchor=west] at (13.10, 0.87) {exact $p \ge 1$};
+\fill[okGreen!85!black] (14.42, 0.78) rectangle (14.54, 0.96);
+\node[ti, anchor=west, text=okGreen!80!black] at (14.60, 0.87) {exact $p{=}0$};
+\node[ti,anchor=west,align=left] at (8.32,0.43)
+  {All five Table~1 IBM BB codes: $702$ sites with singleton overlap.\\
+   Liang--Chen weight-$8$ self-dual BB admits transversal $S$ ($p{\ge}1$).};
+
+\end{tikzpicture}
+\caption{\textbf{(a)}~The shaded strip compares \texttt{rmCode} and \texttt{qrmCode} at the same $m$, not the same code. Their physical exponents are $m-1$ (Reddy--Kashyap direct case, Theorem~5a) and $m-2$ (Theorem~2a with $d(C_2^\perp)=3$, sharp by 5b). The green line is a reference, not a family indexed by $m$. On a fixed code with $d_Z\ge3$, $k_2\ge2$, Theorem~2b improves $k_1-2$ for an exact representative $\alpha'$ and $k_2-1$ for the original logical phases to $k_2-2$ for both. It need not bound the input angles. \textbf{(b)}~For preserving rotations we compare $p_{\mathrm{RK}}$, $p_{\mathrm{short}}$ where plotted, and exact physical $p$. Shortening uses classical $d=d(C_2^\perp)$, not the third entry of a quantum label. The Liang--Chen examples escape singleton overlap.}
+\label{fig:dyadic-collapse-and-benchmarks}
+\end{figure}
+
+\section{Local isolation inside a check}
+\label{sec:iso}
+Fix a coordinate $j$. For $x\in C_2$ with $x_j=1$, let $r_j(x)$ be the least $r\ge0$ for which $u_1,\ldots,u_r\in C_1$ satisfy
+\[
+ x\star u_1\star\cdots\star u_r=e_j .
+\]
+Take the empty product to leave $x$ unchanged and the minimum of an empty set to be infinite. The isolation degree $r_j$ minimizes $r_j(x)$ over the eligible checks. It measures the cost of one particular type of lattice certificate. We do not assume that every short lattice certificate factors this way.
+
+\stmtHead{1a}{iterated intersections}
+For $x\in C_2$ and $u_1,\ldots,u_r\in C_1$,
+\begin{equation}\label{eq:schur}
+ 2^r(x\star u_1\star\cdots\star u_r)\in\Lambda .
+\end{equation}
+Consequently $2^{r_j}\alpha_j\in\Z$ whenever $r_j$ is finite and $\pres_Q(\alpha)$ holds.
+\begin{proof}
+At $r=0,1$ use the two generators following~\eqref{eq:xor}. Suppose the claim holds at $r\ge1$ and let $y$ be $x$ times $r-1$ factors. For the last two factors $a,b\in C_1$, use the integer identity
+\[
+ 2^{r+1}(y\star a\star b)=2^r(y\star a)+2^r(y\star b)-2^r(y\star(a\oplus b)).
+\]
+All three terms belong to $\Lambda$ by induction, since $a\oplus b\in C_1$. This proves~\eqref{eq:schur}. Pair with $\alpha$ when the intersection is $e_j$.
+\end{proof}
+
+Camps-Moreno, L\'opez, Matthews, Rengaswamy and San-Jos\'e~\cite[Thm.~III.2]{CampsMorenoLopezMatthewsRengaswamySanJose2026} use this induction for finite power-of-two moduli. The formal statement \id{andFold_inLattice} puts the vector itself in $\Z^n$'s constraint lattice; it therefore works before choosing a modulus or even assuming rational angles.
+
+\stmtHead{1b}{support rank and check weight}
+Suppose $d(C_1^\perp)\ge3$. For every $x\in C_2$ covering $j$, put $S=\supp x$ and write $C_1|_S$ for the image under restriction. Then
+\begin{equation}\label{eq:rank}
+ r_j\le r_j(x)\le \dim(C_1|_S)-1\le \wt x-1.
+\end{equation}
+If each coordinate lies in some $C_2$ word of weight at most $w_X$, where $w_X\ge2$, every preserving $\alpha$ satisfies $\phys_{w_X-2}(\alpha)$.
+\begin{proof}
+The coordinate functionals on $C_1$ are nonzero and distinct: a zero functional gives $e_i\in C_1^\perp$, and a repeated pair gives $e_i\oplus e_j\in C_1^\perp$. For $i\in S\setminus\{j\}$, take a word separating $i$ and $j$ and, if necessary, add $x$ in the binary code to put its one at $j$. One such word for each $i$ gives an isolation in at most $|S|-1$ steps.
+
+For the stronger bound, extend the nonzero $x|_S$ to a basis of $C_1|_S$ by the restrictions of $v_1,\ldots,v_s\in C_1$. Replace $v_t$ by $v_t\oplus x$ if $(v_t)_j=0$. This leaves the span unchanged and all the new $v_t$ have a one at $j$. If an $i\in S\setminus\{j\}$ survived the entire intersection, $i$ and $j$ would agree on this spanning set, hence on $C_1$, a contradiction. The same reasoning works with a spanning list rather than a basis. This proves~\eqref{eq:rank}. Under the cover hypothesis, Theorem~1a gives integrality after multiplication by $2^{r_j}$ and hence by $2^{w_X-1}$ at every $j$.
+\end{proof}
+
+Only a cover is required. No row independence, column-weight bound, relation between $n$ and $k$, or geometric embedding is used. For quantum low-density parity-check (qLDPC) families with a uniform bound on cover weight and the separation hypothesis, the resulting exponent is independent of blocklength. The two constructions correspond to \id{exists_isolation_le_wt_sub_one} and \id{exists_isolation_of_support_span}. Their consequence for a cover is \id{dyadic_of_qldpc_check_weight}.
+
+\section{Shortening and the distance-three bound}
+\label{sec:short}
+The lattice already contains the integer span of $C_2$. This section extracts a coordinate using just that span. The key is to separate the target from the other columns, not to make all the other columns mutually distinguishable.
+
+\subsection{Walsh inversion on a subcode}
+\lemhead{one-coordinate inversion}
+Let $B\subseteq C_2$ be spanned by $b\ge1$ rows. Write $E:\F^b\to B$ for the encoding map, $f_i(a)=E(a)_i$. If $f_j\ne0$ and $f_i\ne f_j$ for every $i\ne j$, then
+\begin{equation}\label{eq:walsh}
+ -\sum_{a\in\F^b}(-1)^{f_j(a)} E(a)=2^{b-1} e_j\in\Lambda.
+\end{equation}
+\begin{proof}
+For a binary linear functional $f$, put $W(f)=\sum_a(-1)^{f(a)}$. If $f=0$ this is $2^b$; otherwise translating the summation by any $a_0$ with $f(a_0)=1$ negates it, giving zero. The $i$th component on the left of~\eqref{eq:walsh} equals
+\[
+ \tfrac12\bigl(W(f_j+f_i)-W(f_j)\bigr),
+\]
+by $2f_i(a)=1-(-1)^{f_i(a)}$ in the integers. Only $i=j$ gives a nonzero value. Each $E(a)$ lies in $C_2\subseteq\Lambda$, with repetitions allowed. The halves occur in an integer computation, not in $G$.
+\end{proof}
+
+\lemhead{shortening away from the target}
+Suppose $d(C^\perp)\ge d\ge3$ for a binary linear code $C$ with $k_C$ spanning rows. Choose $T$ of size $s\le d-3$ not containing $j$. Then
+\[
+ B=\{c\in C:c|_T=0\}
+\]
+can be spanned by $k_C-s$ rows of length $n$, and on $B$ the coordinate at $j$ is nonzero and differs from every other coordinate functional.
+\begin{proof}
+Any fewer than $d$ coordinate functionals are independent on $C$. A nontrivial relation would be a nonzero dual word supported on those positions. Thus restriction onto $T$ is surjective: otherwise a nonzero functional on $\F^T$ would annihilate its image (extend a basis of the image to a full basis). Composing with the encoding map from $\F^{k_C}$ still gives a surjection. Eliminate the $s$ independent equations in the message variables; encoding a basis of the resulting kernel gives $k_C-s$ spanning rows for $B$. With a basis for $C$ they are independent as well.
+
+Restriction onto $T\cup\{j\}$ is likewise onto, so $B$ contains a word with a one at $j$. This distinguishes $j$ also from every $i\in T$. For $i\notin T\cup\{j\}$, use the same argument on $T\cup\{i,j\}$, of size $s+2<d$, prescribing zero at $i$ and on $T$, one at $j$. This proves separation. Keeping the zero positions makes $B$ literally a subcode of the original length-$n$ code.
+\end{proof}
+
+Equivalently, a linear form vanishing on $B$ factors on $C$ through restriction to $T$: its value on a preimage is independent of that preimage. Subtracting a combination of the $T$ coordinates therefore leaves a member of $C^\perp$. This gives the identity $B^\perp=C^\perp+\spn_{\F}\{e_t:t\in T\}$ behind the successive eliminations in \id{exists_shortened_subcode}.
+
+\stmtHead{2a}{direct physical bound}
+Let $n\ge1$, $d(C_2^\perp)\ge d\ge3$, $d-3\le n-1$, and $k_2\ge d-1$. Every preserving vector itself satisfies
+\begin{equation}\label{eq:short}
+ 2^{k_2+2-d}e_j\in\Lambda\quad(1\le j\le n),\qquad
+ \phys_{k_2-d+1}(\alpha).
+\end{equation}
+In particular take $d=d(C_2^\perp)$ when the dual has a nonzero word.
+\begin{proof}
+Choose $d-3$ positions other than $j$. The shortening lemma gives a subcode of $C_2$ with $b=k_2-d+3$ spanning rows. Apply~\eqref{eq:walsh}, then pair with $\alpha$. Our size conditions allow the choice of positions and ensure $b\ge2$. For a finite minimum dual weight $d$, one has $d\le n$ and independence on any $d-1$ positions gives $k_2\ge d-1$, as required.
+\end{proof}
+
+In Lean the coordinate lemma \id{dyadic_of_C2_dualDist} needs only $k_2\ge d-2$, allowing $b=1$ and hence outright integrality. The exponent form \id{isDyadic_of_C2_dualDist} uses $k_2\ge d-1$. The relevant hypothesis in both is \id{C2.DualDistGe} at $d$, not a lower bound on the logical distance.
+
+\subsection{Removing zero and repeated columns}
+A coordinate of $C_1$ is a binary linear functional $u\mapsto u_i$. Delete the identically zero functionals, partition the rest by equality and choose one representative per class, in a set $R$. Denote the class of $r\in R$ by $D_r$. Write $\rho$ for restriction to $R$ and $C_{a,R}=\rho(C_a)$ for $a=1,2$. This restriction is injective on $C_1$ because it determines every entry; hence it preserves both dimensions and induces an isomorphism of coset spaces.
+
+\lemhead{merging}
+The reduced pair $Q_R$ has $d(C_{1,R}^\perp)\ge3$ and $d_Z(Q_R)\ge d_Z(Q)$. If $\alpha$ preserves $Q$, put
+\begin{equation}\label{eq:merge}
+ \beta_r=\sum_{i\in D_r}\alpha_i,\qquad
+ \alpha'_i=\begin{cases}\beta_i&i\in R,\\0&i\notin R.\end{cases}
+\end{equation}
+Then $\beta$ preserves $Q_R$, and $\alpha'$ is an exact representative preserving $Q$.
+\begin{proof}
+The remaining functionals are nonzero and pairwise distinct, excluding dual words of weights one and two. A vector of $C_{2,R}^\perp\setminus C_{1,R}^\perp$ extended by zeros pairs with every original word just as it paired with the restriction. It therefore lies in $C_2^\perp\setminus C_1^\perp$ at the same weight, proving the distance claim even if the reduced difference is empty. For $u\in C_1$,
+\[
+ \alpha\cdot u=\sum_{r\in R}\biggl(\sum_{i\in D_r}\alpha_i\biggr)u_r
+ =\beta\cdot\rho(u)=\alpha'\cdot u.
+\]
+Apply this to both $u$ and $u\oplus x$ in~\eqref{eq:pres}; every reduced pair has preimages.
+\end{proof}
+
+\stmtHead{2b}{universal distance-three collapse}
+Assume only $d_Z\ge3$ and $k_2\ge2$. For every preserving $\alpha$ there is an exact representative $\alpha'$ satisfying
+\begin{equation}\label{eq:collapse}
+ \phys_{k_2-2}(\alpha')\qquad\text{and}\qquad \logp_{k_2-2}(\alpha).
+\end{equation}
+If also $d(C_1^\perp)\ge3$, one can take $\alpha'=\alpha$.
+\begin{proof}
+Merge as in~\eqref{eq:merge}. A nonzero word of weight at most two in $C_{2,R}^\perp$ would either be in $C_{1,R}^\perp$, contradicting separation, or represent a nontrivial $Z$ logical, contradicting the retained distance. Thus $d(C_{2,R}^\perp)\ge3$. Apply Theorem~2a with $d=3$ to $\beta$; for an empty $R$ the coordinate conclusion is immediate. Zero extension to $\alpha'$ preserves the grid, and~\eqref{eq:arrows} gives the original logical claim. Under the extra dual-distance condition every column is already a distinct representative.
+\end{proof}
+
+Figure~\ref{fig:lattice-duality-and-isolation} compares the certificates. In the shortening argument, merging is needed only for the passage from a logical distance hypothesis to a statement about representatives. The local argument can instead isolate a qubit on the original block.
+
+% Requires in preamble: \usepackage{tikz,amsmath,amssymb}, \usetikzlibrary{arrows.meta}
+\begin{figure}[htbp]
+\centering
+\definecolor{okOrange}{HTML}{E69F00}\definecolor{okSky}{HTML}{56B4E9}\definecolor{okGreen}{HTML}{009E73}\definecolor{okYellow}{HTML}{F0E442}\definecolor{okBlue}{HTML}{0072B2}\definecolor{okRed}{HTML}{D55E00}\definecolor{okPurple}{HTML}{CC79A7}%
+\begin{tikzpicture}[
+  line join=round,
+  font=\sffamily\fontsize{6.8}{8.2}\selectfont,
+  sm/.style={inner sep=0pt, font=\sffamily\fontsize{5.9}{7.1}\selectfont},
+  ti/.style={inner sep=0pt, font=\sffamily\fontsize{5.1}{6.3}\selectfont},
+  pl/.style={inner sep=0pt, anchor=base west, font=\sffamily\fontsize{7.1}{8.5}\selectfont},
+  arr/.style={-{Stealth[length=3.4pt,width=2.3pt]}}
+]
+
+% =========================================================================
+% Panel (a): Two-route proof architecture into Lambda(C_1, C_2) (0.00 .. 7.86)
+% =========================================================================
+\node[pl] at (0,7.62) {\textbf{(a)}~Dyadic tests in the integer lattice $\Lambda(C_1,C_2)$};
+\draw[black!22, rounded corners=2pt, line width=0.4pt] (0.0, 0.0) rectangle (7.86, 7.38);
+
+% Top premise box (y: 6.18 .. 7.18)
+\fill[okBlue!9] (0.18, 6.18) rectangle (7.68, 7.18);
+\draw[okBlue!70!black, rounded corners=1.5pt, line width=0.5pt] (0.18, 6.18) rectangle (7.68, 7.18);
+\node[sm,text=okBlue!90!black,anchor=west] at (.32,6.96) {\textbf{Assume preservation} (Reddy--Kashyap, Lemma~15, eq.~(7))};
+\node[ti,anchor=west,align=left] at (.32,6.53)
+  {$(\forall u\in C_1,\;\forall x\in C_2:\ \alpha\cdot((u\oplus x)-u)\in\Z)\iff\alpha\cdot\Lambda\subseteq\Z$\\
+   $G$ is additive abelian with a specified embedding $\Z\hookrightarrow G$.};
+
+% Branch arrows
+\draw[arr, black!65, line width=0.6pt] (2.04, 6.18) -- (2.04, 5.84);
+\draw[arr, black!65, line width=0.6pt] (5.82, 6.18) -- (5.82, 5.84);
+
+% Route A (left: 0.18 .. 3.86, y: 2.38 .. 5.82)
+\fill[okGreen!7] (0.18, 2.38) rectangle (3.86, 5.82);
+\draw[okGreen!65!black, rounded corners=1.5pt, line width=0.5pt] (0.18, 2.38) rectangle (3.86, 5.82);
+\node[sm,text=okGreen!80!black,anchor=west] at (.30,5.57) {\textbf{A. Local isolation}};
+\node[ti,anchor=north west,align=left] at (.30,5.34)
+  {For each $j$ choose $x\in C_2$, $u\in C_1$.\\
+   Write $y=u\star x$ and $D=d(C_1^\perp)$.\\[4pt]
+   \textbf{1a}\quad $2^r(u_0\star\cdots\star u_{r-1}\star x)\in\Lambda$\\[4pt]
+   \textbf{1b}\quad $D\ge3$, $x_j=1$, $\wt(x)\le w_X$,\\
+   $w_X\ge2\ \Rightarrow\ \phys_{w_X-2}(\alpha)$\\[4pt]
+   \textbf{4a}\quad $y=e_j\ \Rightarrow\ \phys_0(\alpha)$\\[4pt]
+   \textbf{4b}\quad $D\ge3$, $j\in\supp(u\star x)$,\\
+   $\wt(u\star x)\le2\ \Rightarrow\ \phys_1(\alpha)$};
+
+% Route B (right: 4.00 .. 7.68, y: 2.38 .. 5.82)
+\fill[okOrange!8] (4.00, 2.38) rectangle (7.68, 5.82);
+\draw[okOrange!75!black, rounded corners=1.5pt, line width=0.5pt] (4.00, 2.38) rectangle (7.68, 5.82);
+\node[sm,text=okOrange!80!black,anchor=west] at (4.12,5.57) {\textbf{B. Shortening and merging}};
+\node[ti,anchor=north west,align=left] at (4.12,5.34)
+  {\textbf{2a}\quad $d(C_2^\perp)\ge d\ge3$, $k_2\ge d-1$,\\
+   $d{-}3\le n{-}1\Rightarrow\phys_{k_2-d+1}(\alpha)$\\[4pt]
+   Shorten $d-3$ sites away from $j$.\\
+   Walsh sum over messages of $B$:\\
+   $2^{k_2-d+2}e_j\in\Lambda$.\\[4pt]
+   \textbf{2b}\quad $d_Z\ge3$, $k_2\ge2$: merge, then\\
+   use 2a at $d=3$. For some exact $\alpha'$,\\
+   $\phys_{k_2-2}(\alpha')$ and $\logp_{k_2-2}(\alpha)$.};
+
+% Merge arrows to Theorem 3 duality box
+\draw[arr, black!65, line width=0.6pt] (2.04, 2.38) -- (2.04, 2.04);
+\draw[arr, black!65, line width=0.6pt] (5.82, 2.38) -- (5.82, 2.04);
+
+% Bottom box: Theorem 3a & 3b exactness bridge (y: 0.18 .. 2.02)
+\fill[okBlue!11] (0.18, 0.18) rectangle (7.68, 2.02);
+\draw[okBlue!80!black, rounded corners=1.5pt, line width=0.55pt] (0.18, 0.18) rectangle (7.68, 2.02);
+\node[sm,text=okBlue!95!black,anchor=west] at (.32,1.79) {\textbf{Exact tests over the rationals} (\texttt{QVal})};
+\node[ti,anchor=north west,align=left] at (.32,1.56)
+  {\textbf{3a}\quad $2^m e_j\in\Lambda\iff (\forall \alpha\in\Q^n:\ \pres(\alpha)\Rightarrow 2^m\alpha_j\in\Z)$\\[4pt]
+   \textbf{3b}\quad Uniform $1/2^{p+1}$ preserves the code if and only if both tests hold:\\[1pt]
+   $\forall x\in C_2:\ 2^{p+1}\mid\wt(x)$ and $\forall x\in C_2,\ \forall u\in C_1:\ 2^p\mid\wt(u\star x)$.};
+
+% =========================================================================
+% Panel (b): Concrete isolation geometry for Toric, IBM BB, and Golay (8.10 .. 15.96)
+% =========================================================================
+\node[pl] at (8.10, 7.62) {\textbf{(b)}~Geometric overlap-$1$ ($p{=}0$) \& cyclic $3$-way ($p{=}1$) witnesses};
+\draw[black!22, rounded corners=2pt, line width=0.4pt] (8.10, 0.0) rectangle (15.96, 7.38);
+
+% Sub-panel 1: 2D Toric adjacent star overlap-1 (y: 4.86 .. 7.18)
+\fill[okGreen!6] (8.28, 4.86) rectangle (15.78, 7.18);
+\draw[okGreen!65!black, rounded corners=1.5pt, line width=0.45pt] (8.28, 4.86) rectangle (15.78, 7.18);
+\node[sm,text=okGreen!80!black,anchor=west] at (8.42,6.96) {\textbf{Square toric $[[2L^2,2,L]]$}: adjacent stars isolate each edge for $L\ge3$};
+
+% Mini 2D lattice drawing (x: 8.54 .. 11.54, y: 5.08 .. 6.66)
+\begin{scope}[shift={(8.58, 5.14)}]
+  \draw[black!25, line width=0.45pt] (0.0, 0.66) -- (2.84, 0.66);
+  \draw[black!25, line width=0.45pt] (0.76, 0.04) -- (0.76, 1.28);
+  \draw[black!25, line width=0.45pt] (2.08, 0.04) -- (2.08, 1.28);
+  % Star 1 (blue)
+  \draw[okBlue!90!black, line width=1.6pt] (0.10, 0.66) -- (0.76, 0.66);
+  \draw[okBlue!90!black, line width=1.6pt] (0.76, 0.10) -- (0.76, 1.22);
+  % Star 2 (orange)
+  \draw[okOrange!90!black, line width=1.6pt] (2.08, 0.66) -- (2.74, 0.66);
+  \draw[okOrange!90!black, line width=1.6pt] (2.08, 0.10) -- (2.08, 1.22);
+  % Shared isolated edge (red)
+  \draw[okRed!90!black, line width=2.3pt] (0.76, 0.66) -- (2.08, 0.66);
+  \fill[okBlue!90!black] (0.76, 0.66) circle (2.2pt);
+  \fill[okOrange!90!black] (2.08, 0.66) circle (2.2pt);
+  \node[ti, text=okBlue!90!black, anchor=south] at (0.68, 1.32) {$\mathrm{star}(r,c)$};
+  \node[ti, text=okOrange!85!black, anchor=south] at (2.16, 1.32) {$\mathrm{star}(r,c{+}1)$};
+  \node[ti, text=okRed!90!black, fill=okGreen!6, inner sep=1pt, anchor=north] at (1.42, 0.54) {\textbf{edge $e$}};
+\end{scope}
+\node[ti, anchor=north west, align=left] at (11.72, 6.66)
+  {$\mathrm{star}(r,c) \star \mathrm{star}(r,c{+}1) = e_e$\\
+   (same for vertical edge pair).\\[4pt]
+   $L \ge 3$ prevents periodic\\
+   double-overlap at $L{=}2$.\\[4pt]
+   \textcolor{okGreen!80!black}{\textbf{Thm~4a $\Rightarrow$ exact $p = 0$ ($\forall L \ge 3$).}}};
+
+% Sub-panel 2: IBM Bivariate Bicycle cyclic equivariance (y: 2.38 .. 4.68)
+\fill[okBlue!6] (8.28, 2.38) rectangle (15.78, 4.68);
+\draw[okBlue!65!black, rounded corners=1.5pt, line width=0.45pt] (8.28, 2.38) rectangle (15.78, 4.68);
+\node[sm, text=okBlue!90!black, anchor=west] at (8.42, 4.46) {\textbf{IBM Bivariate Bicycle qLDPC} (\texttt{bb\_pauli\_only\_of\_origin\_shifts}):};
+
+\fill[white] (8.42, 3.30) rectangle (12.02, 4.30);
+\draw[okBlue!55!black, rounded corners=1pt, line width=0.4pt] (8.42, 3.30) rectangle (12.02, 4.30);
+\node[ti, align=center] at (10.22, 3.80)
+  {\textcolor{okBlue!95!black}{\textbf{Origin-row overlap-$1$} ($H_X{=}[A \mid B]$)}\\[1.5pt]
+   $\mathrm{row}(0,0) \star \mathrm{row}(\delta_L) = \{L(q_L)\}$\\
+   $\mathrm{row}(0,0) \star \mathrm{row}(\delta_R) = \{R(q_R)\}$};
+
+\draw[arr, okBlue!80!black, line width=0.6pt] (12.02, 3.80) -- (12.46, 3.80);
+
+\fill[okGreen!12] (12.48, 3.30) rectangle (15.64, 4.30);
+\draw[okGreen!70!black, rounded corners=1pt, line width=0.45pt] (12.48, 3.30) rectangle (15.64, 4.30);
+\node[ti, align=center] at (14.06, 3.80)
+  {\textcolor{okGreen!85!black}{\textbf{Shift equivariance} on $\mathbb{Z}_\ell{\times}\mathbb{Z}_m$}\\[1.5pt]
+   Isolates all $2\ell m$ qubits\\
+   \textbf{$\implies p = 0$ (Pauli only)}};
+
+\node[ti, anchor=north west, align=left] at (8.42, 3.20)
+  {Canonical $A=x^3+y+y^2$, $B=y^3+x+x^2$, $\ell,m\ge4$: 72, 108, 144.\\
+   Other shifts $(\delta_L,\delta_R)$: $((0,1),(2,0))$ for 90; $((0,5),(1,0))$ for 288.\\
+   \textbf{All five IBM examples: $702$ qubits, exact $p=0$.}};
+
+% Sub-panel 3: Binary Golay [[23,1,7]] exact p=1 certification (y: 0.18 .. 2.20)
+\fill[okPurple!9] (8.28, 0.18) rectangle (15.78, 2.20);
+\draw[okPurple!75!black, rounded corners=1.5pt, line width=0.45pt] (8.28, 0.18) rectangle (15.78, 2.20);
+\node[sm, text=okPurple!85!black, anchor=west] at (8.42, 1.98) {\textbf{Binary Golay $[[23, 1, 7]]$ Exact Certification} (\texttt{golayCode\_exact\_p1}):};
+\node[ti, anchor=north west, align=left] at (8.42, 1.76)
+  {\textbf{Upper:} $v_0\star u_0\star x_0=e_0$ by componentwise \texttt{rfl} at the origin.\\
+   Shifts and isolation give $r_j\le2$, $4e_j\in\Lambda$ and $p\le1$.\\[4pt]
+   \textbf{Lower:} uniform $S$ preserves by 3b; $\alpha\cdot\mathbf1=23/4\notin\frac12\Z$.\\
+   Each $\alpha_j=1/4$ excludes $r_j\le1$: hence $r_j=2$ at every site.};
+
+\end{tikzpicture}
+\caption{\textbf{(a)}~Two routes for preserving $\alpha$. In A, the local choices may depend on the target: 4b needs $d(C_1^\perp)\ge3$ and an intersection of weight at most two containing each target. In B, for $d(C_2^\perp)\ge d\ge3$, $d-3\le n-1$ and $k_2\ge d-1$, Theorem~2a bounds physical $p$ by $k_2-d+1$ without merging. The Walsh sum counts messages of the shortened subcode $B$, including repetitions. With $d_Z\ge3$ and $k_2\ge2$, Theorem~2b merges first, giving $\phys_{k_2-2}(\alpha')$ for an exact representative and $\logp_{k_2-2}(\alpha)$. Theorem~3a uses rational separation with classical logic. \textbf{(b)}~Adjacent stars, translated singleton sites $L(q_L),R(q_R)$ (not necessarily at the origin), and a cyclic triple intersection give the three certificates in Theorem~6.}
+\label{fig:lattice-duality-and-isolation}
+\end{figure}
+
+\signpost{Distance two as a baseline}
+The same merge recovers Reddy--Kashyap~\cite[Thm.~3]{ReddyKashyap2026PhysicalZ} for $d_Z\ge2$, $k_1\ge2$. Each reduced coordinate must be covered by $C_{2,R}$: otherwise its unit vector is in $C_{2,R}^\perp$ but not in $C_{1,R}^\perp$. For a covering word $x$, the restriction of $C_{1,R}$ to its support has dimension at most $k_1$. By Theorem~1b the isolation uses at most $k_1-1$ factors. Hence $\phys_{k_1-2}(\alpha')$ and $\logp_{k_1-2}(\alpha)$, directly on $\alpha$ if no merge was needed. Lean proves the representative and logical conclusions in \id{dyadic_of_dZ_ge_2_RK}. Theorem~2b improves the representative exponent by $k_1-k_2$ for $d_Z\ge3$, $k_2\ge2$; compared with the separate logical bound $k_2-1$ in~\cite[Remark~2]{ReddyKashyap2026PhysicalZ}, its logical saving is one.
+
+\signpost{Why the qualifier cannot be dropped}
+Append an always-zero column to both codes of Steane. Deleting the last bit of a nontrivial $Z$ logical leaves a nontrivial original logical, and zero extension achieves the old weight. Thus $d_Z=3$, while both classical dual distances are one. The vector $(0^7,1/3)$ satisfies all $16\cdot8=128$ phase differences exactly, but $4/3\notin\Z$; in fact no power of two clears its last coordinate. Its merged representative is zero. Likewise a repeated column permits cancelling shifts $+\delta,-\delta$ for arbitrary real $\delta$.
+
+A nontrivial logical example already occurs in Reddy--Kashyap~\cite[Sec.~III and Example~3]{ReddyKashyap2026PhysicalZ}: repeating the seven Steane positions three times yields a $\code{21,1,3}$ realization with uniform $\theta=\pi/6$. Indeed, parity within each triple maps any $Z$ logical to an original one without increasing weight, and a lift using one copy per bit gives the reverse bound. Merging triples sends $1/12$ to $1/4$, which preserves Steane as shown below. Reddy and Kashyap, not the present work, identify the failure of Anderson--Jochym-O'Connor~\cite[Thm.~1]{AndersonJochymOConnor2016} and give the corrected result in their Section~III and Theorem~3.
+
+\section{Exact tests: arbitrary angles versus a uniform rotation}
+\label{sec:dual}
+The previous sections constructed sufficient certificates. We now show that lattice membership loses no information for a universal physical bound, and distinguish that question from feasibility for one fixed gate.
+
+\stmtHead{3a}{rational separation and the CSS coordinate criterion}
+For any additive subgroup $L\le\Z^n$ and $v\in\Z^n$,
+\begin{equation}\label{eq:dual}
+ v\in L\quad\Longleftrightarrow\quad
+ \bigl[\forall a\in\Q^n,\quad a\cdot L\subseteq\Z\ \Longrightarrow\ a\cdot v\in\Z\bigr].
+\end{equation}
+In particular, for $m\ge0$,
+\begin{equation}\label{eq:exact}
+ 2^m e_j\in\Lambda\quad\Longleftrightarrow\quad
+ \forall\alpha\in\Q^n,\quad \pres_Q(\alpha)\ \Longrightarrow\ 2^m\alpha_j\in\Z.
+\end{equation}
+Replacing $\Q$ by $\R$ in either equivalence gives the same answer.
+\begin{proof}
+Only separation needs proof. Induct on $n$, the case $n=0$ being immediate since $L$ contains zero. Write $v=(v',t)$ and $K=\{w:(w,0)\in L\}$. Suppose $v\notin L$. We construct a rational form integral on $L$ but not on $v$.
+
+If the last-coordinate projection of $L$ is zero and $t\ne0$, take the form with only last entry $1/(2t)$. If both vanish then $v'\notin K$, so use the induction hypothesis and append a zero coefficient.
+
+Otherwise let $h$ be the least positive projected value and choose $(w,h)\in L$. Division with remainder shows that every projected value is divisible by $h$, for a nonzero remainder would be a smaller positive projected value. Thus every vector of $L$ is of the form $(z,0)+q(w,h)$ for $z\in K$ and $q\in\Z$. If $h\nmid t$, use only the last coefficient $1/h$. If $t=qh$, then $v'-qw\notin K$. By induction choose $b\in\Q^{n-1}$ integral on $K$ with $b\cdot(v'-qw)\notin\Z$. Set
+\[
+ a=\bigl(b,-(b\cdot w)/h\bigr).
+\]
+It vanishes on $(w,h)$ and is integral on $K\times\{0\}$, but $a\cdot v=b\cdot(v'-qw)$. This finishes the induction without a full-rank hypothesis. Apply~\eqref{eq:dual} to $L=\Lambda$ and $v=2^m e_j$, using~\eqref{eq:pres}--\eqref{eq:lat}. A rational separating form is also a real one, and the forward direction holds over either field.
+\end{proof}
+
+Ehara and Haruna~\cite[Thm.~1 and Supplemental Lemmas S2--S3]{EharaHaruna2026StructureAngle} develop charge-difference lattices and Pontryagin duality for general quantum codes. Indeed, the projector from~\eqref{eq:basis} connects precisely pairs of basis strings in the same coset, so in the single-qubit phase coordinates its connected differences generate~\eqref{eq:lat}. Their work also reports Lean formalization. Our \id{int_subgroup_duality} and \id{exact_dyadic_lattice_duality} are an independent proof over explicit rational classes and a CSS specialization to powers of two, not a claim of new general duality.
+
+\signpost{How to interpret a missing certificate}
+The set $\{t\in\Z:t e_j\in\Lambda\}$ is a subgroup of $\Z$, hence either zero or $h_j\Z$ by the same division argument. A finite exponent on that coordinate exists exactly when $h_j$ exists and is a power of two, including $1$. If $h_j=2^{a_j}$ the least nonnegative coordinate exponent is $\max(0,a_j-1)$. Failure to find a small intersection in Theorem~1 does not establish a lower bound; a separating angle as in~\eqref{eq:dual} does. This observation also explains why free angles on deleted columns present no contradiction to Theorem~2b.
+
+\stmtHead{3b}{uniform divisibility}
+Let $N=2^{p+1}$. The uniform vector $\alpha=\one/N$ preserves $Q$ if and only if
+\begin{equation}\label{eq:uniform}
+ \begin{aligned}
+ N&\mid\wt x &&(x\in C_2),\\
+ N/2&\mid\wt(u\star x) &&(u\in C_1,\ x\in C_2).
+ \end{aligned}
+\end{equation}
+\begin{proof}
+By~\eqref{eq:xor}, preservation says $N\mid\wt x-2\wt(u\star x)$. Setting $u=0$ gives the first condition. Subtract and cancel a factor of two in the integers to obtain the second. Conversely, the two conditions give divisibility of the difference.
+\end{proof}
+The Lean theorem \id{exact_uniform_rotation_divisibility} formalizes precisely Camps-Moreno et al.~\cite[Cor.~III.5]{CampsMorenoLopezMatthewsRengaswamySanJose2026}. For $p=1$ one needs doubly even $C_2$ and even intersections with all of $C_1$. For $p=2$ one needs weights divisible by eight and intersections divisible by four. A failed test excludes the uniform rotation, not all choices of signs or nonuniform angles.
+
+\section{Small intersections force Pauli or Clifford rotations}
+\stmtHead{4}{overlap one and two}
+For each $j$ suppose some $x\in C_2$, $u\in C_1$ have $j\in\supp(x\star u)$. The witnesses may depend on $j$.
+\begin{enumerate}[label=(\roman*)]
+\item If the witnesses can always be chosen with $\wt(x\star u)=1$, every preserving $\alpha$ satisfies $\phys_0(\alpha)$, without any distance assumption.
+\item If $\wt(x\star u)\le2$ suffices everywhere and $d(C_1^\perp)\ge3$, every preserving $\alpha$ satisfies $\phys_1(\alpha)$.
+\end{enumerate}
+\begin{proof}
+In (i), $x\star u=e_j$ gives $2e_j\in\Lambda$. This also gives $4e_j\in\Lambda$. In the remaining case of (ii) the intersection is $\{i,j\}$. The separation argument of Theorem~1b produces $v\in C_1$ with $v_j=1$, $v_i=0$. Thus $x\star u\star v=e_j$ and Theorem~1a yields $4e_j\in\Lambda$. Pair with $\alpha$ at every coordinate.
+\end{proof}
+
+One can use two $X$ checks, since $C_2\subseteq C_1$. In a check incidence graph, a sufficient condition for (i) is that every qubit touch two checks with no other common neighbor. The mere existence of a four-cycle elsewhere is irrelevant. Conversely, in (ii) separation matters: $C_1=C_2=\spn_{\F}\{11\}$ has a two-position intersection and admits $(\delta,-\delta)$ for any $\delta$. Taking the direct sum with a code satisfying (i) gives a counterexample with encoded qubits whenever the added code encodes any. The mechanized implications are \id{pauli_only_of_overlap_one} and \id{clifford_only_of_overlap_two}.
+
+\clearpage\section{Sharpness on two Reed--Muller families}
+\label{sec:sharp}
+Write $V=\F^m$, $\ell_a(t)=\langle a,t\rangle_2$ and $\chi_a(t)=(-1)^{\ell_a(t)}$. Any nonzero linear form takes the value one on $2^{m-1}$ points by translation. Two distinct nonzero forms are independent over $\F$, so they take the joint value $(1,1)$ on $2^{m-2}$ points: the four fibers are translates of the common kernel. Both counts are unchanged upon deleting $t=0$.
+
+\subsection{The unpunctured pair}
+\stmtHead{5a}{a signed witness at distance two}
+For $m\ge2$, take $C_2=\spn_{\F}\{\one\}$ and $C_1$ the affine functions on $V$. The $\code{2^m,m,2}$ family has exact physical exponent $m-1=k_1-2$. A preserving signed rotation with this exponent has a nontrivial logical action even though each of its logical phases is a sign.
+\begin{proof}
+The constant and coordinate functions are independent by evaluating at zero and the unit inputs. Thus $k_1=m+1$, $k_2=1$. Every nonconstant affine function has weight $2^{m-1}$, giving $d_X=2^{m-1}$. A $Z$ logical has even weight, and a pair of distinct points is distinguished by a linear function, giving $d_Z=2$. Affine functions also distinguish all columns and include the constant one. Apply the direct distance-two bound of Section~\ref{sec:short}.
+
+Let $s=(1,\ldots,1)\in V$ and put $\alpha_t=2^{-m}\chi_s(t)$. The sum of the $\alpha_t$ is zero. For $u(t)=c\oplus\ell_a(t)$, character orthogonality gives
+\begin{equation}\label{eq:signed}
+ \alpha\cdot u=2^{-m-1}\sum_{t\in V}\left(\chi_s(t)-(-1)^c\chi_{s+a}(t)\right)
+ =\begin{cases}-(-1)^c/2&a=s,\\0&a\ne s.\end{cases}
+\end{equation}
+Complementing $u$ negates this dot product, changing it by an integer. This is the only nontrivial $C_2$ translation, proving preservation. The phase is negative just on the logical label $a=s$, a controlled sign on all $m$ bits. Yet $2^{m-1}\alpha_0=1/2$ excludes $\phys_{m-2}$ and shows $2^{m-1}e_0\notin\Lambda$.
+\end{proof}
+
+This pair and the eight-qubit controlled-controlled-$Z$ example occur in Camps-Moreno et al.~\cite[Examples III.6, III.8, III.16 and Thm.~III.7]{CampsMorenoLopezMatthewsRengaswamySanJose2026}. The theorem \id{rmCode_sharp_exact} supplies an upper bound on a representative, a physical lower witness, lattice nonmembership and a nonintegral logical dot product. The full phase table~\eqref{eq:signed} explains the witness. It would be incorrect to read the lower bound as one on the denominators of logical phases.
+
+\signpost{Representative versus logical grid}
+In fact the sign pattern cannot be implemented with a coarser physical grid even if one only asks for equality modulo integers. To see this directly, let $\gamma$ implement that pattern. For each $a\in V$, the number $f(a)=\gamma\cdot\ell_a$ is integral except at $s$, where it is a half-integer. Hence $\sum_a f(a)\chi_a(t)$ is a half-integer for every $t$. For $t\ne0$, expanding $\ell_a(y)=(1-\chi_a(y))/2$ and summing over $a$ gives $-2^{m-1}\gamma_t$ by orthogonality. This excludes $\phys_{m-2}(\gamma)$. This Fourier argument is a mathematical consequence outside the stated Lean witness, not an additional mechanized conclusion.
+
+\clearpage
+\subsection{Puncturing changes the controlling dimension}
+\stmtHead{5b}{physical and logical sharpness at distance three}
+For $m\ge3$ take the nonzero inputs $V^*=V\setminus\{0\}$ as coordinates. Let $C_2$ consist of linear functions and $C_1$ of affine functions restricted to $V^*$. For every member of this $\code{2^m-1,1,3}$ family the exact physical, representative and logical phase exponents are all $m-2=k_2-2$.
+\begin{proof}
+The linear generators are independent by the unit inputs. No linear form is one everywhere on $V^*$: on distinct nonzero $a,b$ a form taking two ones vanishes at $a+b$. Thus $k_2=m$ and $k_1=m+1$. A word in $C_2^\perp$ is a set of nonzero input vectors with binary sum zero. This excludes weights one and two. The triple $a,b,a+b$ is a dual word of odd weight and hence not in $C_1^\perp$. So $d_Z=d(C_2^\perp)=3$. Nontrivial $X$ logicals are complements of linear words, giving $d_X=2^{m-1}-1\ge3$. Apply Theorem~2a with $d=3$.
+
+Take $\alpha=\one/2^{m-1}$. A nonzero $x\in C_2$ has weight $2^{m-1}$. Its intersection with another linear word has weight $0$, $2^{m-2}$ or $2^{m-1}$. Complementing the second word replaces that weight by its difference from $2^{m-1}$. The zero check contributes nothing. Both conditions of~\eqref{eq:uniform} hold for $p=m-2$. Now
+\[
+ 2^{m-2}\alpha_j=\tfrac12,\qquad
+ 2^{m-2}(\alpha\cdot\one)=\tfrac{2^m-1}{2}.
+\]
+Neither number is integral. Since $\one\in C_1$, even the logical bound fails at $p=m-3$, ruling out a coarser representative. This proves all three assertions.
+\end{proof}
+
+The induced nontrivial phase in turns is $-1/2^{m-1}\bmod\Z$. For $m=3,4$ it is the phase of $S^\dagger,T^\dagger$, respectively, where $T=\operatorname{diag}(1,e^{i\pi/4})$. For $m=5$ the exponent is three. Thus the saving at distance three cannot in general be increased just by knowing $k_2$ and that $d_Z\ge3$.
+
+\signpost{Parameter checks outside the proof assistant}
+For \id{rmCode} and \id{qrmCode}, Lean proves \id{DZGe} at $2$ and $3$, respectively, with the sharpness witnesses above. The basis ranks and the reverse bounds $d_Z\le2,3$ are external to those Lean statements. The elementary proofs here apply to all indicated $m$; independent finite checks of rank and distance used $m=2,3,4$ for the first family and $m=3,4,5$ for the second. The two lower-bound tests of \id{qrmCode_sharp_exact} concern different quantities, unlike the nontriviality test in Theorem~5a.
+
+\section{Toric, bicycle and Golay certificates}
+\label{sec:bench}
+\stmtHead{6}{three families of physical certificates}
+Every preserving vector obeys $\phys_0$ on either of the following check systems, for any CSS pair whose $C_2$ contains the indicated rows:
+\begin{enumerate}[label=(\roman*)]
+\item all vertex stars of the periodic $L\times L$ square lattice, $L\ge3$;
+\item the canonical bivariate bicycle rows below for every $\ell,m\ge4$, and each of the five IBM systems in Table~\ref{tab:bb}.
+\end{enumerate}
+For the binary quantum Golay pair in part~(iii) below the least universal physical exponent is one, and the least logical phase exponent is also one.
+
+\subsection{(i) Square toric stars}
+\begin{proof}[Proof of (i)]
+Index the vertices by $\Z_L^2$ and the $2L^2$ edges by a vertex and a positive horizontal or vertical direction. A star consists of the four incident edges. When $L\ge3$, the two endpoints of a horizontal edge share exactly that edge: any other shared edge would have the same two endpoints, impossible because $+1$ and $-1$ differ modulo $L$. The vertical case follows by exchanging coordinates. Intersect the two endpoint stars and apply Theorem~4(i).
+\end{proof}
+This includes the usual $\code{2L^2,2,L}$ toric code. Neither a presentation of the plaquette checks nor a distance computation is a premise of \id{toric_stars_pauli_only}. At $L=2$ opposite parallel edges can have the same endpoints, so this proof does not apply. For standard stars, $C_2^\perp$ is the cycle space and has distance $\min(4,L)$: a winding cycle needs at least $L$ edges and a contractible simple cycle at least four. Rows and plaquettes attain these lengths.
+
+\subsection{(ii) Bivariate bicycle translates}
+Write $D=\Z_\ell\times\Z_m$. There are left and right copies of $D$. A polynomial $A$ denotes its support, with $x^a y^b$ at $(a,b)$ and exponents read modulo $(\ell,m)$. Let $S_t$ consist of $t+A$ on the left and $t+B$ on the right. For the cases here, the listed monomials on each side are distinct. These rows form $H_X=[A\ B]$ in the convention of adding displacements. With $H_Z=[B^T\ A^T]$, the product $H_X H_Z^T$ vanishes since the translation matrices commute and $AB+BA=0$ in characteristic two. The proof uses only membership of all $S_t$ in $C_2$.
+
+\begin{table}[htbp]
+\centering\small
+\caption{IBM bivariate bicycle parameters from Bravyi et al.~\cite[Tables 1 and 3]{BravyiCrossGambettaMaslovRallYoder2024}. The last columns compare $k_1-2$ with the direct physical exponent. The third label entry is a quantum parameter, not the classical shortening distance or a Lean distance claim.}\label{tab:bb}
+\begin{tabular}{@{}lcccrr@{}}\toprule
+Code & $(\ell,m)$ & $A$ & $B$ & $k_1-2$ & $p$\\\midrule
+$\code{72,12,6}$   & $(6,6)$   & $x^3+y+y^2$   & $y^3+x+x^2$ &40&0\\
+$\code{90,8,10}$   & $(15,3)$  & $x^9+y+y^2$   & $1+x^2+x^7$ &47&0\\
+$\code{108,8,10}$  & $(9,6)$   & $x^3+y+y^2$   & $y^3+x+x^2$ &56&0\\
+$\code{144,12,12}$ & $(12,6)$  & $x^3+y+y^2$   & $y^3+x+x^2$ &76&0\\
+$\code{288,12,18}$ & $(12,12)$ & $x^3+y^2+y^7$ & $y^3+x+x^2$ &148&0\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}[Proof of (ii)]
+Translation by $t$ sends $S_0\cap S_\delta$ to $S_t\cap S_{t+\delta}$. A singleton in either copy of $D$ therefore gives every singleton in that copy: to move the position $q$ to $z$, take $t=z-q$. It suffices to exhibit one origin intersection in each half. Intersections in the two halves are computed independently as $A\cap(A+\delta)$ and $B\cap(B+\delta)$.
+
+For the canonical $A=x^3+y+y^2$, $B=y^3+x+x^2$, the displacement $(0,1)$ gives the shifted sets
+\[
+ \{(3,1),(0,2),(0,3)\},\qquad \{(0,4),(1,1),(2,1)\}.
+\]
+Only $(0,2)$ survives on the left; nothing survives on the right, including when $4=0\bmod m$. Interchanging coordinates and halves proves the corresponding statement for $(1,0)$, giving only $(2,0)$ on the right. All comparisons require only $\ell,m\ge4$. This covers lengths 72, 108 and 144.
+
+For length 90 the right set is on the horizontal axis at $0,2,7$. Shifting by $(0,1)$ makes it disjoint from itself; on the left $\{(9,1),(0,2),(0,0)\}$ meets $A$ only at $(0,2)$. Shifting instead by $(2,0)$ gives right abscissae $2,4,9$ meeting the originals only at $2$, and left abscissae $11,2$ disjoint from $9,0$.
+
+For length 288 use $(0,5)$. The shifted left set is $\{(3,5),(0,7),(0,0)\}$, meeting $A$ at $(0,7)$ only; the shifted right ordinates $8,5$ avoid $3,0$. With shift $(1,0)$ the left abscissae $4,1$ avoid $3,0$ and the right set $\{(1,3),(2,0),(3,0)\}$ meets $B$ just at $(2,0)$. The two singleton orbits now give Theorem~4(i) in every case.
+\end{proof}
+
+\signpost{What the parameter range includes}
+The theorem \id{ibmBB_canonical_pauli_only} does not assert positive encoded dimension. For $(\ell,m)=(4,4)$ and $(5,5)$ the standard construction gives $\code{32,0}$ and $\code{50,0}$. For example, the matrix for $x^3+y+y^2$ at $(4,4)$ is a unit plus a commuting nilpotent: $(y+y^2)^4=0$. At $(5,5)$ one may diagonalize the shifts over a splitting field of $z^5-1$, which has distinct roots in characteristic two. For $y=1$ the eigenvalue is $x^3\ne0$. For a nontrivial fifth root $y$, $(y+y^2)^5=(1+y)^5=y+y^4\ne1$; equality would imply $y^2+y+1=0$ and hence $y^3=1$. Thus $A$ is invertible in both examples. Both check matrices have full row rank and there are no logical qubits. The physical statement remains meaningful.
+
+The five positive-$k$ examples instead have $k_1=42,49,58,78,150$, respectively. These values follow from the quoted $k$ and equal ranks of $H_X,H_Z$: simultaneous reversal of the two cyclic coordinates transposes both translation sums, and exchanging halves swaps their order, so $k_1=(n+k)/2$. The certificates cover all $702$ positions. They do not extend to all bicycle codes. Liang and Chen~\cite{LiangChen2026SelfDualBB} give weight-eight self-dual examples with transversal $S$ and $H$; the even-intersection condition for $S$ precludes our singleton premise. Fold-transversal Clifford constructions of Eberhardt and Steffan~\cite{EberhardtSteffan2025BBFold} use a different gate model.
+
+For the standard matrices of Table~\ref{tab:bb}, $d(C_2^\perp)=6$. Each $Z$ check has weight six in $C_1^\perp\subseteq C_2^\perp$. For a reproducible finite lower check, form the columns of $H_X$ as bit strings. For each matrix they are distinct and nonzero; the XORs of unordered pairs of distinct columns are distinct and disjoint from both the columns and the XORs of triples of distinct columns. This excludes dependencies of sizes one through five. This external calculation is not needed for the physical bound and does not concern arbitrary superspaces of the row space.
+\subsection{(iii) A cyclic Golay certificate and a matching rotation}
+In $\F[z]/(z^{23}-1)$ let
+\[
+ g=1+z+z^5+z^6+z^7+z^9+z^{11},\qquad g_i=z^ig .
+\]
+Take $C_1=\spn_{\F}\{g_0,\ldots,g_{11}\}$ and $C_2=\spn_{\F}\{g_i\oplus g_0:1\le i\le11\}$, the conventional binary $\code{23,1,7}$ pair.
+
+\begin{proof}[Proof of (iii)]
+Multiplication by $1+z+z^2+z^3+z^4+z^7+z^{10}+z^{12}$ takes $g$ to $1+z^{23}$ in $\F[z]$. Thus $g_{12}$ is a combination of the first twelve shifts, and $C_1$ is cyclic. Those shifts are independent by their distinct leading degrees before wraparound. Each is odd, so their even combinations are exactly $C_2$, which is therefore cyclic of dimension eleven.
+
+For the upper bound take $x_0=g_1\oplus g_0$, $u_0=g_4\oplus g_0$, $v_0=g_0$. Their respective supports are
+\begin{align*}
+ &\{0,2,5,8,9,10,11,12\},\quad \{0,1,4,6,7,10,13,15\},\\
+ &\{0,1,5,6,7,9,11\}.
+\end{align*}
+The first two meet in $\{0,10\}$; the third leaves just $0$. Shifting simultaneously by $j$ isolates coordinate $j$ with two factors after $x_0$. By Theorem~1a, $4e_j\in\Lambda$ for every $j$.
+
+For the lower bound, direct intersection of the support of $g$ with shifts by $1$ through $11$ gives the counts
+\[
+ (3,3,1,3,3,3,1,1,1,1,1).
+\]
+Negative shifts give the same counts and the unshifted weight is seven. All dot products of the generators of $C_1$ are therefore one modulo two. Each sum $g_i\oplus g_0$ is orthogonal to all of $C_1$ and has weight $14-2\wt(g_i\star g_0)\in\{8,12\}$. Since $C_2\subseteq C_1$, combining two of its words subtracts twice an even intersection from the sum of their weights. Induction gives $4\mid\wt x$ for all $x\in C_2$. Thus~\eqref{eq:uniform} gives a preserving $\one/4$. The sum of all 23 shifts of $g$ is $\one$ because every site occurs seven times. On this member of $C_1$ the doubled dot product is $23/2$, not an integer. Nor is any doubled physical coordinate integral. This proves exactness.
+\end{proof}
+
+The code label can also be checked independently: starting with $P_0=\{0\}$, form $P_{i+1}=P_i\cup(P_i\oplus g_i)$ for $0\le i<12$. Counting by weight gives
+\[
+ 1+253z^7+506z^8+1288z^{11}+1288z^{12}+506z^{15}+253z^{16}+z^{23}.
+\]
+The even part is $C_2=C_1^\perp$ by orthogonality and dimension. The least odd weight gives both distances seven. Thus the generic exponent $k_1-2=10$ drops to $11-7+1=5$ by shortening and to $1$ by isolation. The extra distance calculation is not needed by \id{golayCode_exact_p1}.
+
+\section{Relation to other restrictions on transversal gates}
+\signpost{Universality, locality and product structure}
+Eastin and Knill~\cite{EastinKnill2009} obstruct universality by transversal gates. Bravyi and K\"onig~\cite{BravyiKoenig2013} constrain locality-preserving gates on topological stabilizer codes, and Jochym-O'Connor, Kubica and Yoder~\cite{JochymOConnorKubicaYoder2018} use disjointness of logical representatives. Burton and Browne~\cite{BurtonBrowne2022HGP} and Fu, Zheng, Li and Liu~\cite{FuZhengLiLiu2025ProductNoGo} study product-code restrictions. Our question is narrower: given one binary CSS pair, which grid contains every coordinate of a preserving diagonal product, or at least of a representative? For example, a Clifford ceiling would not by itself exclude $S$ on a toric block. A singleton intersection does.
+
+\signpost{Divisibility and algorithms}
+Haah~\cite{Haah2018Divisible} studies towers of divisible codes; Rengaswamy et al.~\cite{RengaswamyCalderbankNewmanPfister2020} analyze transversal $T$ and CSS optimality. Hu, Liang and Calderbank~\cite{HuLiangCalderbank2022Quantum,HuLiangCalderbank2022Divisible,HuLiangCalderbank2025AcadQuantum} connect diagonal channels, preservation and divisibility. Reddy and Kashyap~\cite{ReddyKashyap2026Realizing} consider target logical diagonals and code extensions. These feasibility questions should be distinguished from upper bounds for every feasible vector. The latter do not synthesize a target logical gate. Webster, Quintavalle and Bartlett~\cite{WebsterQuintavalleBartlett2023} develop algorithms for diagonal logical operators; Haruna~\cite{Haruna2026HomologicalPTEP} gives a homological obstruction and an integer feasibility approach. Bauer~\cite{Bauer2026DiagonalGateFinder} computes diagonal logical gates via a pullback kernel, including toric and bicycle examples. The translated witnesses here can be checked without computing an entire gate group, for unbounded sizes in the indicated families.
+
+\signpost{Other choices of operators or quantities}
+Ehara and Haruna's angle inequality~\cite[Thm.~3]{EharaHaruna2026StructureAngle} lower-bounds total rotation rather than upper-bounding a denominator. Their homological classification~\cite[Prop.~7]{EharaHaruna2026HomologicalClifford} also permits two-qubit $CZ$ gates within a toric block. He, Zhang, Huang and Zeng~\cite{HeZhangHuangZeng2026SSLP} consider finite physical orders and diagonal gates beyond stabilizer codes. Kuehnke and Eisert~\cite{KuehnkeEisert2026Optimality} study reductions under full logical action. Guzm\'an-Vega, Jim\'enez-Cervantes and Sarmiento-Rosales~\cite{GuzmanVegaJimenezCervantesSarmientoRosales2026} treat Schur saturation over odd prime alphabets, whereas~\eqref{eq:xor} is specifically binary. Prakash~\cite{Prakash2026Singleton} relates degree, distance and rate by a transversal Singleton bound. Polynomial degree, physical angle grid and logical phase denominator are not interchangeable, as~\eqref{eq:signed} illustrates.
+
+\signpost{Weight thresholds and logical subspaces}
+Aikio's Lean development~\cite{Aikio2026CSSCheckWeightThresholds} gives stronger thresholds in a different regime: under its $d_Z\ge4$ assumptions, check weights at most five and at most eleven force Pauli and Clifford restrictions, respectively. Theorem~1b instead needs separated columns and a cover, and Theorem~4(i) has no distance assumption. The addressable rotations of Yiming Li et al.~\cite[Sec.~2.1]{LiLiHanZhengLiu2026AddressableT} concern a restricted logical subspace, with complementary logical qubits fixed in $|0\rangle$. Our phase equations require preservation on \emph{every} coset. These comparisons neither constrain that restricted model nor assert tightness of its parity-qubit expansion.
+
+\section{Formal verification and reproducibility}
+Figure~\ref{fig:scope-boundaries-and-tcb} separates the mathematical hypotheses from the software checks. The two independent questions are whether the statement applies to a given physical model and whether the proof term has the stated type.
+
+% Requires in preamble: \usepackage{tikz,amsmath,amssymb}, \usetikzlibrary{arrows.meta}
+\begin{figure}[htbp]
+\centering
+\definecolor{okOrange}{HTML}{E69F00}\definecolor{okSky}{HTML}{56B4E9}\definecolor{okGreen}{HTML}{009E73}\definecolor{okYellow}{HTML}{F0E442}\definecolor{okBlue}{HTML}{0072B2}\definecolor{okRed}{HTML}{D55E00}\definecolor{okPurple}{HTML}{CC79A7}%
+\begin{tikzpicture}[
+  line join=round,
+  font=\sffamily\fontsize{6.8}{8.2}\selectfont,
+  sm/.style={inner sep=0pt, font=\sffamily\fontsize{5.9}{7.1}\selectfont},
+  ti/.style={inner sep=0pt, font=\sffamily\fontsize{5.1}{6.3}\selectfont},
+  pl/.style={inner sep=0pt, anchor=base west, font=\sffamily\fontsize{7.1}{8.5}\selectfont},
+  arr/.style={-{Stealth[length=3.3pt,width=2.2pt]}},
+  mod/.style={rectangle, rounded corners=1.5pt, draw=okBlue!70!black, fill=okBlue!10, line width=0.45pt, minimum height=14pt, inner xsep=1.8pt, font=\sffamily\fontsize{5.2}{6.2}\selectfont}
+]
+
+% =========================================================================
+% Panel (a): Exact scope boundaries & explicit non-overclaims (0.00 .. 7.82)
+% =========================================================================
+\node[pl] at (0,7.62) {\textbf{(a)}~Where the conclusions apply};
+\draw[black!22, rounded corners=2pt, line width=0.4pt] (0.0, 0.0) rectangle (7.82, 7.38);
+
+% Box 1: Direct physical vs logically equivalent separation (y: 4.74 .. 7.18)
+\fill[okRed!6] (0.18, 4.74) rectangle (7.64, 7.18);
+\draw[okRed!65!black, rounded corners=1.5pt, line width=0.45pt] (0.18, 4.74) rectangle (7.64, 7.18);
+\node[sm,text=okRed!85!black,anchor=west] at (.32,6.96) {\textbf{1. Two conclusions for preserving $\alpha$}};
+\node[ti,anchor=north west,align=left] at (.32,6.74)
+  {\textbf{2a}\quad $d(C_2^\perp)\ge d\ge3$, $d-3\le n-1$, $k_2\ge d-1\Rightarrow\phys_{k_2-d+1}(\alpha)$.\\[2pt]
+   \textbf{2b}\quad $d_Z\ge3$, $k_2\ge2\Rightarrow\phys_{k_2-2}(\alpha')$ for some exact $\alpha'$, and $\logp_{k_2-2}(\alpha)$.};
+\fill[white] (0.32, 4.86) rectangle (7.50, 6.04);
+\draw[okRed!45!black, rounded corners=1pt, line width=0.35pt] (0.32, 4.86) rectangle (7.50, 6.04);
+\node[ti, anchor=north west, align=left] at (0.44, 5.93)
+  {\textbf{Padded Steane} $[[8,1,3]]$: $d_Z=3$, $d(C_2^\perp)=1$.\\
+   $(0^7,1/3)$ preserves but no power of two clears the denominator.\\[2pt]
+   \textbf{RK Example 3} $[[21,1,3]]$: $d_Z=3$, $d(C_1^\perp)=2$.\\
+   $(1/12)^{21}$ preserves; each merged triple contributes $1/4$.};
+
+% Box 2: Single-block single-qubit boundary vs outside-scope constructions (y: 2.34 .. 4.56)
+\fill[okBlue!6] (0.18, 2.34) rectangle (7.64, 4.56);
+\draw[okBlue!60!black, rounded corners=1.5pt, line width=0.45pt] (0.18, 2.34) rectangle (7.64, 4.56);
+\node[sm,text=okBlue!90!black,anchor=west] at (.32,4.34) {\textbf{2. Avoiding overlap-$1$ vs.\ changing the model}};
+\node[ti,anchor=north west,align=left] at (.32,4.10)
+  {\textbf{Inside:} Liang--Chen weight-$8$ self-dual BB avoids overlap-$1$ and\\
+   admits transversal $S$ ($p\ge1$) using single-qubit $Z$ rotations.\\[3pt]
+   \textbf{Outside:} Eberhardt--Steffan fold-transversal BB uses permutations;\\
+   Ehara--Haruna intra-block toric $CZ$ uses two-qubit gates;\\
+   Li et al.\ fix complementary logical qubits in $|0\rangle$ (restricted subspace).};
+
+% Box 3: Technical Lean-vs-external disclosures (y: 0.18 .. 2.16)
+\fill[okOrange!8] (0.18, 0.18) rectangle (7.64, 2.16);
+\draw[okOrange!75!black, rounded corners=1.5pt, line width=0.45pt] (0.18, 0.18) rectangle (7.64, 2.16);
+\node[sm,text=okOrange!85!black,anchor=west] at (.32,1.94) {\textbf{3. Formal assumptions and limits}};
+\node[ti,anchor=north west,align=left] at (.32,1.72)
+  {No mechanized weakly self-dual $p\le w_X-3$ refinement.\\[2pt]
+   Canonical BB ($\ell,m\ge4$) includes $k=0$ at $(4,4)$ and $(5,5)$.\\[2pt]
+   \texttt{PhaseGrp}: additive abelian $G$ with a specified embedding $\Z\hookrightarrow G$.\\[2pt]
+   RM and QRM: Lean proves lower bounds on $d_Z$; ranks are external.};
+
+% =========================================================================
+% Panel (b): Pure-Init Lean 4.37.0 Module DAG & Independent TCB (8.06 .. 15.96)
+% =========================================================================
+\node[pl] at (8.06, 7.62) {\textbf{(b)}~Pure-\texttt{Init} Lean~4.37.0 architecture \& trust boundary};
+\draw[black!22, rounded corners=2pt, line width=0.4pt] (8.06, 0.0) rectangle (15.96, 7.38);
+
+\node[sm,anchor=west] at (8.24,7.04) {\textbf{Core import chain} (counts of public theorems; arrows to users)};
+
+% Row 1: BinCode -> PhaseLattice -> IsolationBounds
+\node[mod, minimum width=2.05cm] (mBC) at (9.34, 6.46) {\texttt{BinCode} (54)};
+\node[mod, minimum width=2.30cm] (mPL) at (12.00, 6.46) {\texttt{PhaseLattice} (57)};
+\node[mod, draw=okGreen!75!black, fill=okGreen!12, minimum width=2.32cm] (mIB) at (14.66, 6.46) {\texttt{IsolationBounds} (9)};
+\draw[arr, black!60, line width=0.55pt] (mBC) -- (mPL);
+\draw[arr, black!60, line width=0.55pt] (mPL) -- (mIB);
+
+% Row 2: DistanceShortening -> SharpnessFamilies -> QECBenchmarks
+\node[mod, draw=okGreen!75!black, fill=okGreen!12, minimum width=2.56cm] (mDS) at (9.52, 5.44) {\texttt{DistanceShortening} (12)};
+\node[mod, draw=okOrange!80!black, fill=okOrange!14, minimum width=2.46cm] (mSF) at (12.20, 5.44) {\texttt{SharpnessFamilies} (11)};
+\node[mod, draw=okPurple!80!black, fill=okPurple!14, minimum width=2.22cm] (mQB) at (14.76, 5.44) {\texttt{QECBenchmarks} (13)};
+\draw[arr, black!60, line width=0.55pt] (mIB.south) -- (14.66, 5.95) -- (9.52, 5.95) -- (mDS.north);
+\draw[arr, black!60, line width=0.55pt] (mDS) -- (mSF);
+\draw[arr, black!60, line width=0.55pt] (mSF) -- (mQB);
+
+% Row 3: umbrella + Audit
+\node[mod, draw=okBlue!85!black, fill=okBlue!16, minimum width=3.12cm] (mRoot) at (9.96, 4.46) {\texttt{CSSDyadicGates.lean} (imports all six)};
+\node[mod, draw=okGreen!85!black, fill=okGreen!18, minimum width=3.16cm] (mAud) at (14.00, 4.46) {\texttt{Audit.lean} ($156/156$ \texttt{\#print axioms})};
+\draw[arr, black!60, line width=0.55pt] (mQB.south) -- (14.76, 4.95) -- (9.96, 4.95) -- (mRoot.north);
+\draw[arr, okGreen!80!black, line width=0.60pt] (mRoot) -- (mAud);
+
+% Independent Verification Receipt Box (y: 1.88 .. 4.04)
+\fill[okGreen!9] (8.24, 1.88) rectangle (15.78, 4.04);
+\draw[okGreen!70!black, rounded corners=1.5pt, line width=0.5pt] (8.24, 1.88) rectangle (15.78, 4.04);
+\node[sm,text=okGreen!80!black,anchor=west] at (8.38,3.82) {\textbf{Recorded verification} (no external packages)};
+\node[ti, anchor=north west, align=left] at (8.38, 3.60)
+  {$\bullet$ \textbf{Dual-ISA pre-scrub:} \texttt{x86\_64} $+$ \texttt{aarch64} \texttt{leanchecker --fresh Audit} PASS;\\
+   \hspace{6pt}cross-ISA digest \texttt{f1baf953...}, $156/156$ standard axioms, $22/22$ controls.\\[5pt]
+   $\bullet$ \textbf{Post-comment-scrub (\texttt{x86\_64}):} $0$ code lines / $47$ comment lines edited;\\
+   \hspace{6pt}\texttt{leanexport} $100\%$ byte-identical ($550{,}587$ lines, SHA-256 \texttt{f89429f3...});\\
+   \hspace{6pt}Rust \texttt{nanoda 0.4.31}: $4{,}053$ declarations checked, $0$ typechecker errors.};
+
+% Fail-closed controls & reproducibility harness (y: 0.18 .. 1.70)
+\fill[okBlue!7] (8.24, 0.18) rectangle (15.78, 1.70);
+\draw[okBlue!60!black, rounded corners=1.5pt, line width=0.5pt] (8.24, 0.18) rectangle (15.78, 1.70);
+\node[sm,text=okBlue!90!black,anchor=west] at (8.38,1.48) {\textbf{Reproduction checks} (read-only source tree)};
+\node[ti, anchor=north west, text width=7.24cm, align=left] at (8.38, 1.26)
+  {\texttt{verify\_all.py}: $32/32$ offline controls rejected.\\[2pt]
+   \texttt{verify.py --with-lean}: $12/12$ paired proofs accepted; $20/20$ altered\\
+   proof attempts and source mutants rejected.};
+
+\end{tikzpicture}
+\caption{\textbf{(a)}~For preserving $\alpha$ and $d(C_2^\perp)\ge d\ge3$, $d-3\le n-1$, $k_2\ge d-1$, Theorem~2a gives $\phys_{k_2-d+1}(\alpha)$. For $d_Z\ge3$, $k_2\ge2$, Theorem~2b gives $\phys_{k_2-2}(\alpha')$ for an exact representative and $\logp_{k_2-2}(\alpha)$, not necessarily $\phys_{k_2-2}(\alpha)$. Liang--Chen weight-eight self-dual BB admits transversal $S$ ($p\ge1$) inside the single-block single-qubit $Z$-rotation model, escaping singleton overlap. Only three comparisons lie outside: fold gates and intra-block $CZ$ change the operations; restricted-subspace preservation changes the domain. \textbf{(b)}~Transitive reduction of imports. The umbrella directly imports all six modules ($156$ public and $16$ private theorems; $234$ named declarations). Only the pre-edit checks ran on both architectures.}
+\label{fig:scope-boundaries-and-tcb}
+\end{figure}
+
+\subsection{Trust boundary and proof organization}
+The development targets Lean~4.37.0~\cite{deMouraUllrich2021Lean4} with only \id{Init} and local imports; the package manifest has \texttt{packages = []}. The Lake package version is 0.1.0, distinct from release 1.0.0. A binary word is a function from \id{Fin} indices to \id{Bool}. The proofs use finite sums, elimination of coordinates, and integer identities. In particular the large parameters in the family results are universally quantified, not a range enumerated by a tactic. The finite Golay equalities reduce componentwise on 23 indices. Appendix~\ref{app:index} gives the complete public theorem index.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Proof responsibilities. Private helper counts are separate from the public theorem inventory.}\label{tab:proof}
+\begin{tabularx}{\linewidth}{@{}lrrY@{}}\toprule
+Module & Public & Private & Responsibility\\\midrule
+\id{BinCode} &54&0& Binary linear algebra, Walsh sums, shortening.\\
+\id{PhaseLattice}&57&4& Group arithmetic, rationals, lattices, merging.\\
+\id{IsolationBounds}&9&0& Products, local ranks, covers, overlaps.\\
+\id{DistanceShortening}&12&1& Inversion, exponents, lattice separation, uniform rotations.\\
+\id{SharpnessFamilies}&11&0& Evaluation codes, witnesses and toric stars.\\
+\id{QECBenchmarks}&13&11& Bicycle orbits, Golay and named instances.\\\midrule
+Total&156&16& Six core modules.\\\bottomrule
+\end{tabularx}
+\end{table}
+
+The kernel checks the stated algebraic implications, not the identification of those implications with a chosen physical convention. That identification is accounted for in~\eqref{eq:basis}--\eqref{eq:pres}. We do not mechanize general quantum circuits, code distances for the five IBM examples, or the equivalence of all transversal models. Related formal work includes Lean-QEC (Ehatamm et al., \href{https://arxiv.org/abs/2605.16523v1}{arXiv:2605.16523v1}), the code specifications of Jain, Raveendran and Albarghouthi (\href{https://arxiv.org/abs/2611.21236v1}{arXiv:2611.21236v1}), and \href{https://github.com/QECLean/bb-distance-lean}{QECLean/bb-distance-lean}. A distance certificate and a transversal-angle certificate for the same check matrices answer different questions. The same distinction applies to earlier certificates for non-CSS codes~\cite{Crick2026NonbinaryNonCSS}, surface-code decoding~\cite{Crick2026SurfaceStripe} and syndrome scheduling~\cite{Crick2026Weight8TwoBatch}: those checks concern distances or recovery, not the denominators of preserving rotations.
+
+\subsection{Independent Verification}
+Before the comment edits, on both \id{x86_64} and \id{aarch64}, the package and fresh-root \id{leanchecker} checks passed. The audit covers $156/156$ public theorems. Only the standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} are allowed, and no other dependencies on axioms were found. The cross-architecture digest begins \id{f1baf953}. Replaying on two instruction sets tests reproducibility, not independence of the kernel implementation. The separate checker path uses \id{leanexport} to serialize declarations for the Rust checker \id{nanoda}; exported declarations and Lean's public theorem count are different units of accounting.
+
+The release comparison ran on \id{x86_64} only. It changed 47 comment lines in six Lean files and no code lines (\id{edited_lean_code_lines = 0}). The two exports of the 156 theorems and their dependencies were byte-identical: 27,623,649 bytes (27.62 MB), 550,587 lines, SHA-256 prefix \id{f89429f3}. The independent Rust kernel \id{nanoda 0.4.31} checked 4,053 exported declarations with zero type errors. This check uses a different implementation but still relies on faithful export. It is not a verification of the checker itself; compare the typechecker verification problem in Lean4Lean~\cite{Carneiro2024Lean4Lean}.
+
+\signpost{Controls and failure modes}
+Eight deliberately altered theorem statements failed to build with their unchanged proofs. The edits are not all strengthenings. Two additional source or package changes, introducing an unproved declaration or a dependency, were rejected statically. All ten paired benign edits passed. Failure to compile a particular proof is not by itself a mathematical disproof: the rational witnesses and explicit small examples supply independent checks of the sharp exponent claims.
+
+In the same replay, twelve external positive controls passed and twelve negative controls were rejected. The negatives separate into five rejected phase vectors, two failed lattice memberships, three failed weight or intersection tests, and two corrupted shift certificates. For example, the uniform $T$ on Steane fails because a nonzero linear check has weight four, not divisible by eight. On Golay a check of weight twelve fails the same test even though the weight-eight checks pass it. A toric pair of adjacent stars meets once, excluding uniform $S$ by the second line of~\eqref{eq:uniform}; a weight-six bicycle row already fails its first line. Finally the witnesses of Theorem~5b pair nonintegrally with $2e_0$ on Steane and $4e_0$ on the length-15 code. Thus each proposed smaller lattice vector is genuinely absent. Here $0$ denotes the first physical index, not the removed evaluation point.
+
+The release harness has a separate inventory. From the reproduction directory, \id{python3 -I -B verify_all.py} checks the manifest, reconstructs the finite examples and rejects all 32 negative controls. In particular, the two extra comparison rows of Figure~\ref{fig:dyadic-collapse-and-benchmarks}(b), the $\code{16,6,4}$ Reed--Muller pair and $\code{15,7,3}$ Hamming code, are external calculations, not named Lean theorems. Both improve from $9$ to $2$ by shortening and have exact physical exponent $1$.
+
+The recorded \id{x86_64} run of \id{python3 -I -B verify.py --with-lean} accepted all 12 paired proofs and rejected 12 altered proof attempts and eight library edits. S05 weakens the integrality test on the right of 3a; S06 strengthens the intersection test on the right of 3b. The kernel checks also rejected a planted falsehood and a corrupted compiled module. These totals are separate from the earlier replay.
+
+For M01, M03, M04, M08 and M09 the reused proofs fail side conditions; the legacy \id{false_because} field is not a disproof. At $k_2=1$, $d_Z\ge3$ forces $C_1=C_2$ by the zero and equal column tests. At length 23 even six rows cannot distinguish all $277$ syndromes required for errors of weight at most two at dual distance seven. Unit checks force integral angles. Finally, for canonical sizes $(3,6)$ and $(6,3)$, take shifts $(0,2),(1,0)$ and $(0,1),(2,0)$, respectively. In both cases the origin row meets the two translates at single sites $L(0,2)$ and $R(2,0)$. A cube becoming one does not merge two listed monomials.
+
+\Needspace{10\baselineskip}
+\signpost{Reproduction}
+With the pinned toolchain in the Lean package directory, the core commands are
+\begin{verbatim}
+lake --wfail build CSSDyadicGates Audit
+lake env lean Audit.lean
+lake env leanchecker -v CSSDyadicGates
+lake env leanchecker --fresh Audit
+\end{verbatim}
+The second command exposes each theorem's axiom dependencies. For an independent arithmetic reconstruction one may enumerate binary generator combinations by repeated exclusive-or, check~\eqref{eq:pres} using integer numerators over a common denominator, and obtain the two distances from~\eqref{eq:dz} by binary elimination and minimum-weight enumeration. For the large bicycle examples it suffices to translate the two certified singleton intersections; enumeration of logical operators is unnecessary.
+
+\section{Conclusions and limits}
+A coordinate constraint admits two useful proofs. One can remove $d-3$ independent degrees of freedom before Walsh inversion, or one can intersect supports until a single site survives. The first method gives a sharp dimension bound at distance three after merging; the second can determine the exponent without any distance calculation. The explicit zero-column example explains why the merged statement must not be applied unconditionally to the original angles.
+
+These results concern single-block tensor products of single-qubit diagonal gates. They do not rule out inter-block transversal operations, two-qubit gates within a block, fold-transversal circuits, permutations or nondiagonal logical gates. Even inside the stated model, local intersection cost need not compute the best integer combination. Determining when local products attain the coordinate criterion~\eqref{eq:exact}, and how cheaply one can certify the gap when they do not, remains a structural question for sparse code families.
+
+\signpost{Availability and license}
+Keven Crick, \emph{CSS/qLDPC Transversal Diagonal Gates}, version 1.0.0, Apache-2.0. The planned Zenodo deposit includes the reproduction package described in Appendix~\ref{app:manifest}. Source: \repourl.
+
+\appendix
+\section{Lean theorem index}\label{app:index}
+All names below are relative to \id{CSSDyadicGates}. Within each module, a namespace heading supplies the next prefix, if any. The module name alone does not imply a namespace. The ordering follows the declarations audited by \id{Audit.lean}; it includes foundational lemmas so that the count in Table~\ref{tab:proof} is reproducible.
+
+\par\Needspace{4\baselineskip}\medskip\noindent{\bfseries\color{ink}BinCode}\enspace(1--54)\par\nobreak
+\begingroup\footnotesize\raggedright\noindent\textit{Root namespace.}\enspace
+\keyid{finList_length},
+\keyid{mem_finList},
+\keyid{finList_nodup},
+\keyid{sumFinNat_congr},
+\keyid{sumFinInt_congr},
+\keyid{sumFinInt_zero},
+\keyid{sumFinInt_add},
+\keyid{sumFinInt_mul_left},
+\keyid{sumFinInt_ite_eq},
+\keyid{xorVec_comm},
+\keyid{xorVec_assoc},
+\keyid{xorVec_self},
+\keyid{xorVec_zero_left},
+\keyid{xorVec_zero_right},
+\keyid{andVec_comm},
+\keyid{andVec_assoc},
+\keyid{andVec_self},
+\keyid{bitInt_xor},
+\keyid{bitInt_eq_sign},
+\keyid{signBool_xor},
+\keyid{xorFin_congr},
+\keyid{xorFin_false},
+\keyid{xorFin_xor},
+\keyid{xorFin_ite_eq},
+\keyid{dotMod2_comm},
+\keyid{dotMod2_xor_left},
+\keyid{dotMod2_xor_right},
+\keyid{dotMod2_unit_left},
+\keyid{dotMod2_unit_right},
+\keyid{wt_zero},
+\keyid{wt_unit},
+\keyid{wt_xor_le},
+\keyid{wt_pos_of_ne_zero},
+\keyid{wt_ge_two},
+\keyid{wt_ge_three},
+\keyid{snocBool_castSucc},
+\keyid{snocBool_last},
+\keyid{sumBin_congr},
+\keyid{sumBin_const},
+\keyid{sumBin_add},
+\keyid{sumBin_sub},
+\keyid{sumBin_mul_left},
+\keyid{sumBin_xor_shift},
+\keyid{sumBin_sign_linear_zero},
+\keyid{sumBin_sign_linear_nonzero},
+\keyid{sumBin_sign_mul_bit}.\par\endgroup
+\begingroup\footnotesize\raggedright\noindent\textit{BinCode namespace.}\enspace
+\keyid{encode_zero},
+\keyid{encode_xor},
+\keyid{encode_unit},
+\keyid{zero_inCode},
+\keyid{basis_inCode},
+\keyid{xor_inCode},
+\keyid{shorten_one_coord},
+\keyid{exists_shortened_subcode}.\par\endgroup
+
+\par\Needspace{4\baselineskip}\medskip\noindent{\bfseries\color{ink}PhaseLattice}\enspace(55--111)\par\nobreak
+\begingroup\footnotesize\raggedright\noindent\textit{PhaseGrp namespace.}\enspace
+\keyid{add_zero},
+\keyid{neg_add},
+\keyid{add_left_cancel},
+\keyid{neg_unique},
+\keyid{neg_zero},
+\keyid{neg_neg},
+\keyid{neg_add_dist},
+\keyid{ofInt_sub},
+\keyid{smulNat_zero},
+\keyid{smulNat_one},
+\keyid{smulNat_zero_vec},
+\keyid{smulNat_add_left},
+\keyid{smulNat_add_right},
+\keyid{smulNat_neg},
+\keyid{smulNat_mul},
+\keyid{smulNat_ofInt},
+\keyid{smulInt_zero},
+\keyid{smulInt_one},
+\keyid{smulInt_neg_one},
+\keyid{smulInt_zero_vec},
+\keyid{smulInt_neg_left},
+\keyid{smulInt_neg_right},
+\keyid{smulInt_add_right},
+\keyid{smulInt_add_left},
+\keyid{smulInt_sub_left},
+\keyid{smulInt_ofInt},
+\keyid{sum_congr},
+\keyid{sum_zero},
+\keyid{sum_add},
+\keyid{sum_neg},
+\keyid{sum_sub},
+\keyid{sum_smulInt},
+\keyid{sum_ite_eq},
+\keyid{dotInt_zero},
+\keyid{dotInt_add},
+\keyid{dotInt_neg},
+\keyid{dotInt_sub},
+\keyid{dotInt_unit},
+\keyid{isIntVal_zero},
+\keyid{isIntVal_add},
+\keyid{isIntVal_neg},
+\keyid{isIntVal_sub},
+\keyid{isIntVal_smulInt}.\par\endgroup
+\begingroup\footnotesize\raggedright\noindent\textit{Root namespace.}\enspace
+\keyid{qMk_eq_iff},
+\keyid{qPhaseGrp_smulInt_qMk},
+\keyid{qMk_isIntVal_iff}.\par\endgroup
+\begingroup\footnotesize\raggedright\noindent\textit{CSSCode namespace.}\enspace
+\keyid{inLattice_sub},
+\keyid{inLattice_gen_C2},
+\keyid{inLattice_gen_two_and},
+\keyid{inLattice_smulInt},
+\keyid{inLattice_sumBin},
+\keyid{inLattice_dot_isInt},
+\keyid{dyadic_at_of_pow2_unit},
+\keyid{logicalPhaseDyadic_of_isDyadic},
+\keyid{coordsAgree_iff},
+\keyid{coordZero_iff},
+\keyid{exists_merged_reduction}.\par\endgroup
+
+\par\Needspace{4\baselineskip}\medskip\noindent{\bfseries\color{ink}IsolationBounds}\enspace(112--120)\par\nobreak
+\begingroup\footnotesize\raggedright\noindent\textit{CSSCode namespace.}\enspace
+\keyid{andFold_eval},
+\keyid{andFold_inLattice},
+\keyid{dyadic_at_of_isolation},
+\keyid{exists_sep_one_zero},
+\keyid{exists_isolation_le_wt_sub_one},
+\keyid{exists_isolation_of_support_span},
+\keyid{dyadic_of_qldpc_check_weight},
+\keyid{pauli_only_of_overlap_one},
+\keyid{clifford_only_of_overlap_two}.\par\endgroup
+
+\par\Needspace{4\baselineskip}\medskip\noindent{\bfseries\color{ink}DistanceShortening}\enspace(121--132)\par\nobreak
+\begingroup\footnotesize\raggedright\noindent\textit{Root namespace.}\enspace
+\keyid{qPhaseGrp_smulNat_qDivNat},
+\keyid{qPhaseGrp_smulInt_mul},
+\keyid{qPhaseGrp_smulInt_qDivNat_mul}.\par\endgroup
+\begingroup\footnotesize\raggedright\noindent\textit{CSSCode namespace.}\enspace
+\keyid{pow2_sub_one_unit_inLattice_of_subcode},
+\keyid{dyadic_of_C2_dualDist},
+\keyid{isDyadic_of_C2_dualDist},
+\keyid{C2_dualDistGe3_of_C1_dualDistGe3_and_DZGe3},
+\keyid{dyadic_collapse_of_dZ_ge_3},
+\keyid{dyadic_of_dZ_ge_2_RK}.\par\endgroup
+\begingroup\footnotesize\raggedright\noindent\textit{Root namespace.}\enspace
+\keyid{int_subgroup_duality}.\par\endgroup
+\begingroup\footnotesize\raggedright\noindent\textit{CSSCode namespace.}\enspace
+\keyid{exact_dyadic_lattice_duality},
+\keyid{exact_uniform_rotation_divisibility}.\par\endgroup
+
+\par\Needspace{4\baselineskip}\medskip\noindent{\bfseries\color{ink}SharpnessFamilies}\enspace(133--143)\par\nobreak
+\begingroup\footnotesize\raggedright\noindent\textit{Root namespace.}\enspace
+\keyid{vecToNat_lt},
+\keyid{natBit_vecToNat},
+\keyid{vecToNat_natToVec},
+\keyid{popParity_vecToNat},
+\keyid{sumFinInt_pow2_eq_sumBin},
+\keyid{rmCode_dZ_ge_2},
+\keyid{rmCode_sharp_exact},
+\keyid{qrmCode_C2_dualDistGe3},
+\keyid{qrmCode_dZ_ge_3},
+\keyid{qrmCode_sharp_exact},
+\keyid{toric_stars_pauli_only}.\par\endgroup
+
+\par\Needspace{4\baselineskip}\medskip\noindent{\bfseries\color{ink}QECBenchmarks}\enspace(144--156)\par\nobreak
+\begingroup\footnotesize\raggedright\noindent\textit{Root namespace.}\enspace
+\keyid{bb_pauli_only_of_origin_shifts},
+\keyid{ibmBB_canonical_pauli_only},
+\keyid{ibmBB72_pauli_only},
+\keyid{ibmBB108_pauli_only},
+\keyid{ibmBB144_gross_pauli_only},
+\keyid{ibmBB90_pauli_only},
+\keyid{ibmBB288_two_gross_pauli_only},
+\keyid{golayCode_exact_p1},
+\keyid{steane7_exact_p1},
+\keyid{color8_exact_p2},
+\keyid{qrm15_exact_p2},
+\keyid{qrm31_exact_p3},
+\keyid{toric18_pauli_only}.\par\endgroup
+
+\clearpage
+\section{Reproduction manifest}\label{app:manifest}
+Version \doi{10.5281/zenodo.25774545}\quad Concept \doi{10.5281/zenodo.25774544}\par
+Paths are relative to the reproduction directory. Table~\ref{tab:manifest} gives the first and last eight hexadecimal digits of each SHA-256 digest. For integrity checks use the full digests with \id{sha256sum --strict -c SHA256SUMS}. The manifest does not hash itself.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Reproduction files for version 1.0.0. Sizes are in bytes.}\label{tab:manifest}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}rr@{}}\toprule
+File & Bytes & SHA-256 (abbreviated)\\\midrule
+\keyid{ATTRIBUTION.md} & 10,213 & \keyid{d7d6bc59..ba30ad92}\\
+\keyid{LICENSE} & 11,393 & \keyid{440caf3e..30c77a22}\\
+\keyid{README.md} & 18,272 & \keyid{1aa5c14f..95bfc8ac}\\
+\keyid{expected_output.json} & 3,006 & \keyid{99ff0552..ee1b958c}\\
+\keyid{lean/Audit.lean} & 7,866 & \keyid{40c3cdb7..9d37c0a1}\\
+\keyid{lean/CSSDyadicGates.lean} & 220 & \keyid{5ca51521..2b64f0fa}\\
+\keyid{lean/CSSDyadicGates/BinCode.lean} & 56,531 & \keyid{ce353d48..a9742893}\\
+\keyid{lean/CSSDyadicGates/DistanceShortening.lean} & 47,376 & \keyid{6e09efd8..7b795322}\\
+\keyid{lean/CSSDyadicGates/IsolationBounds.lean} & 25,282 & \keyid{8419a567..1a8918b3}\\
+\keyid{lean/CSSDyadicGates/PhaseLattice.lean} & 61,580 & \keyid{3056865d..8700b4e9}\\
+\keyid{lean/CSSDyadicGates/QECBenchmarks.lean} & 68,428 & \keyid{80eb8f0b..f83b00a0}\\
+\keyid{lean/CSSDyadicGates/SharpnessFamilies.lean} & 62,113 & \keyid{eda62608..a508cdb1}\\
+\keyid{lean/lake-manifest.json} & 100 & \keyid{26d91685..14a301f7}\\
+\keyid{lean/lakefile.toml} & 145 & \keyid{92bb3125..af401629}\\
+\keyid{lean/lean-toolchain} & 25 & \keyid{32041a81..5166341e}\\
+\keyid{lean_mutants.json} & 14,972 & \keyid{3238f944..d7220231}\\
+\keyid{lean_verification_receipt.json} & 20,611 & \keyid{ce612744..0fbca3b5}\\
+\keyid{source_edits.json} & 22,887 & \keyid{2bab8ef7..09ae394a}\\
+\keyid{verify.py} & 19,748 & \keyid{a663d2dc..6bc81ac2}\\
+\keyid{verify_all.py} & 54,222 & \keyid{7d1abef7..5d720e09}\\
+\midrule
+20 listed files & 504,990 & \\
+Manifest itself & 1,807 & not self-hashed\\
+\textbf{Total including manifest} & \textbf{506,797} & \\\bottomrule
+\end{tabular*}
+\end{table}
+
+\clearpage
+\begingroup\small\raggedright
+\setlength{\bibsep}{3pt plus 1pt minus .5pt}
+\bibliographystyle{plainnat}
+\bibliography{references}
+\endgroup
+\end{document}
